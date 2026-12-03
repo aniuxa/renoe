@@ -47,10 +47,12 @@ Un data.frame con 6 columnas:
 
 - encoding:
 
-  Encoding recomendado para los archivos
+  Codificacion de origen; `mixta` indica CSV SDEM alterado y
+  recuperacion de texto desde DBF
 
 Retorna NULL si no se encuentra informacion para el trimestre
-especificado.
+especificado. Una version documental sin confirmar se indica con `NA`;
+el tipo de cuestionario puede estar disponible aunque falte esa version.
 
 ## See also
 

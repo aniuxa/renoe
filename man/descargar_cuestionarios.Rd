@@ -30,6 +30,8 @@ Vector invisible con las rutas de los archivos descargados.
 Descarga automaticamente los cuestionarios en PDF y los descriptores de archivos (FD) correspondientes
 a un trimestre especifico de la ENOE, basandose en la informacion de versiones. Los archivos se almacenan
 en una carpeta unica con nombre \verb{docs_\{anio\}_\{trim\}} dentro del directorio especificado.
+Si alguna version documental no esta confirmada, emite una advertencia y
+descarga solo los documentos cuya version esta identificada.
 }
 \examples{
 \dontrun{

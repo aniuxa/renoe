@@ -58,6 +58,8 @@ descarga, extraccion del ZIP, lectura, estandarizacion de identificadores y apli
 Para 2022-T1 combina el HOG urbano ubicado en la raiz del ZIP con el HOG
 rural distribuido en \verb{conjunto_de_datos/} y armoniza los codigos de mes del
 segundo componente.
+Para 2026-T2 y T3 recupera los dos campos de texto de SDEM del DBF oficial;
+para ello descarga el DBF aun si el CSV esta en cache y comprueba las llaves.
 }
 \examples{
 \dontrun{

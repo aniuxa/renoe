@@ -42,6 +42,9 @@
 #' en un unico data frame.
 #'
 #' @encoding UTF-8
+#' Para 2026-T2 y T3 recupera el texto de SDEM del DBF oficial y comprueba
+#' las llaves, tambien cuando los CSV ya estan en cache.
+#'
 #' @param anio Año del trimestre (2005-2026).
 #' @param trimestre Numero del trimestre (1-4).
 #' @param rapida Logico. Si `TRUE`, omite el etiquetado de variables.
@@ -126,8 +129,13 @@ fusion_enoe <- function(anio, trimestre, rapida = FALSE, formato = NULL,
   } else {
     message("Cargando archivos desde ", unzip_dir)
 
+    opciones_carga <- list(...)
+    timeout_sec <- if ("timeout_sec" %in% names(opciones_carga)) opciones_carga$timeout_sec else 300
     datos <- lapply(tablas, function(tabla) {
       df <- .leer_datos_enoe(tabla, unzip_dir, prefijo, anio, trimestre)
+      df <- .recuperar_sdem_si_corresponde(
+        df, tabla, anio, trimestre, intentos, timeout_sec
+      )
 
       if (!is.null(df)) {
         df <- .estandarizar_ids(df, anio, trimestre)

@@ -14,9 +14,11 @@
 #'   \item{coe_v}{Version del cuestionario COE (ej. "v1", "v2")}
 #'   \item{sdem_v}{Version del cuestionario SDEM}
 #'   \item{fd}{Version del file descriptor}
-#'   \item{encoding}{Encoding recomendado para los archivos}
+#'   \item{encoding}{Codificacion de origen; `mixta` indica CSV SDEM alterado y recuperacion de texto desde DBF}
 #' }
 #' Retorna NULL si no se encuentra informacion para el trimestre especificado.
+#' Una version documental sin confirmar se indica con `NA`; el tipo de
+#' cuestionario puede estar disponible aunque falte esa version.
 #'
 #' @export
 #'

@@ -1,0 +1,85 @@
+# Revisión documental y de codificación de ENOE 2026-T3
+
+Fecha de revisión: 25 de noviembre de 2026. Las secciones iniciales conservan el diagnóstico previo; la actualización al final registra las confirmaciones posteriores obtenidas ese mismo día.
+
+## Documentación del trimestre
+
+El [archivo de microdatos CSV publicado por INEGI](https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/datosabiertos/2026/conjunto_de_datos_enoe_2026_3t_csv.zip) contiene metadatos que identifican el tercer trimestre de 2026 y el cuestionario básico. El archivo descargado para la validación tiene SHA-256 `bc66259f7b7e2fb1c83b23f60d42f4027553ccc83313bfc99b471617005730ab`.
+
+Los encabezados y su orden coinciden con los de 2026-T2 en las cinco tablas. Esto sirve para comprobar su estructura, pero no demuestra la versión del cuestionario COE ni la del descriptor de archivo. La [página oficial de ENOE](https://www.inegi.org.mx/programas/enoe/15ymas/) debe revisarse de nuevo cuando se actualice su documentación: la información indexada consultada aún no atribuye expresamente esos documentos a 2026-T3. En consecuencia, los campos correspondientes permanecen en `NA` y la función de descarga advierte que falta confirmarlos. La referencia `v5a` del sociodemográfico procede de documentación oficial de alcance general; no se encontró una identificación específica para 2026-T3.
+
+No debe asumirse que `v7` para el COE o `v5` para el descriptor corresponden al nuevo trimestre solo porque aparezcan en el registro de 2026-T2. Para confirmarlos se necesita un documento oficial, ficha o comunicación de INEGI que indique explícitamente su vigencia para 2026-T3; registrar entonces la fuente, fecha de consulta y, si corresponde, las huellas de los archivos descargados.
+
+## Texto de SDEM
+
+Los datos SDEM de 2026-T2 y T3 contienen bytes no válidos en UTF-8 en campos de texto libre. En el archivo de 2026-T3 se observaron los bytes `CB`, `D0`, `DD` y `DF`; sus contextos sugieren caracteres en español, pero no permiten demostrar una tabla de conversión. En las otras cuatro tablas de datos no se encontraron bytes no ASCII; los diccionarios y catálogos de ambos trimestres superaron la comprobación UTF-8.
+
+El tratamiento actual emplea Latin-1 como **representación reversible de los bytes**, no como diagnóstico de la codificación ni como garantía de que el texto visible tenga la grafía correcta. El paquete emite una advertencia y protege las cachés convertidas de estos trimestres con una marca y una huella de SDEM. No se recomienda usar la grafía de esos campos como texto corregido hasta identificar y verificar la conversión con una fuente autorizada o un contraste independiente fiable. Los identificadores y resultados numéricos no quedan validados de manera integral por esta comprobación.
+
+Para resolverlo, cotejar el mismo contenido con otra distribución oficial del trimestre cuyo formato y codificación estén documentados, o con una aclaración oficial del INEGI. Antes de cambiar el lector, probar todos los bytes afectados, confirmar la correspondencia con ejemplos independientes sin divulgar respuestas individuales y comprobar que las cadenas ASCII y los valores faltantes no cambien. Si se modifica la interpretación, actualizar la marca de caché, las pruebas y la documentación; comprobar la regeneración de cachés previas.
+
+## Decisión para la preparación de versión
+
+Quedan pendientes la confirmación de las versiones documentales y la identificación fiable de la codificación. La disponibilidad de los microdatos, el funcionamiento de la descarga y la coincidencia de encabezados no resuelven por sí solos estas dos cuestiones. Antes de proponer una versión para GitHub, revisar también el conjunto de cambios acumulados y aplicar el procedimiento de `MANUAL_PUBLICACION.md`, incluidas las pruebas y las actualizaciones de citación. No se ha creado una etiqueta ni una publicación como resultado de esta revisión.
+
+La evidencia y los procedimientos de la validación local se conservan en `outputs/validacion_enoe_2026t3_20261125` de la copia original del proyecto. Esa carpeta contiene microdatos y no debe incorporarse al repositorio ni publicarse sin una revisión independiente.
+
+## Comprobación del IPC de 2026-T3
+
+El recurso `inst/extdata/ipc.rds` ya incluye 2026-T3. Su valor es el promedio aritmético de los índices nacionales mensuales de julio (145.169), agosto (145.462) y septiembre (146.075): **145.5686666667**, con base segunda quincena de julio de 2018 = 100. Estos valores coinciden con los [índices mensuales de INEGI](https://www.inegi.org.mx/app/indicesdeprecios/Estructura.aspx?ST=Principales+%C3%ADndices+%28mensual%29&T=%C3%8Dndices+de+Precios+al+Consumidor&idEstructura=112001700010) y con los boletines mensuales enlazados en `ELEMENTOS_PARA_ACTUALIZAR_RENOE.md`.
+
+La prueba automatizada revisa tanto el valor contenido en el recurso como el valor que `ipc_enoe()` incorpora a los datos. La existencia del índice trimestral no confirma las versiones del COE y del descriptor, que son controles independientes.
+
+## Consulta adicional y conservación en caché (25 de noviembre de 2026)
+
+En la [página del programa ENOE](https://www.inegi.org.mx/programas/enoe/15ymas/default.html?init=2), la información indexada atribuye el cuestionario sociodemográfico al periodo a partir de 2023. La [Red Nacional de Metadatos del INEGI para 2023](https://www.inegi.org.mx/rnm/index.php/catalog/907/related-materials) enlaza el archivo `c_sdem_v5a.pdf`. La misma página del programa atribuye expresamente el COE básico hasta 2026-T2 en la información consultada; no establece su vigencia para T3. La ficha de 2025 enlaza `c_bas_v7.pdf` y una estructura de base de datos, pero no demuestra que rijan en 2026-T3. No se localizó una segunda distribución oficial del mismo trimestre que permita contrastar el texto de SDEM, ni una tabla de correspondencia oficial de sus bytes.
+
+Se probó con una cadena sintética que contiene los cuatro bytes no ASCII observados en el CSV de 2026-T3 (`CB`, `D0`, `DD`, `DF`) que la representación reversible se conserva al guardar y volver a leer RDS, DTA y Parquet, y que el texto ASCII permanece igual. La prueba se agregó a `tests/testthat/test-descarga-contratos.R`. Esta comprobación verifica conservación de bytes en esos formatos; no identifica su significado ni corrige la grafía. Para resolver la codificación sigue siendo necesario cotejar registros con otra fuente oficial equivalente o contar con una aclaración del INEGI.
+
+## Actualización: consulta directa del portal y comparación con Stata
+
+La consulta directa del [portal del programa ENOE](https://www.inegi.org.mx/programas/enoe/15ymas/) mostró que el COE básico `c_bas_v7.pdf` incluye expresamente 2026-T3. En la sección Microdatos, el descriptor `enoe_325_fd_c_bas_amp.pdf` se declara vigente a partir de 2025-T3, comprendiendo 2026-T3. En renoe ese archivo se identifica internamente como `v5`; ese identificador es del paquete. Por ello se actualizaron los campos `coe_v` y `fd` a `v7` y `v5`, respectivamente. Los diagnósticos anteriores de esta nota sobre versiones pendientes corresponden a la consulta previa, no al estado actual.
+
+El mismo portal ofrece para 2026-T3 archivos CSV, DBF, DTA y SAV. Se descargó el [DTA oficial](https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/microdatos/enoe_2026_trim3_dta.zip): SHA-256 `59429b4a0e27ec3b864baf44ed5dbb1361f920dbed4131055dbb5bf368ed5eb6`; el ZIP superó la prueba de integridad. La comparación por diez llaves encontró 412008 filas en cada fuente, sin duplicados ni llaves de CSV sin correspondencia.
+
+Al comparar `cs_p21_des` y `cs_p23_des`, hay respectivamente 8 y 6 registros con diferencias entre el CSV tratado como Latin-1 reversible y el DTA. En los registros afectados restantes cuyos textos tienen igual longitud, DTA conserva los mismos caracteres `U+00CB` y `U+00D0` que resultan de esa representación, por lo que no proporciona una traducción fiable de esos bytes. Las diferencias requieren análisis adicional y no se interpretan como correcciones validadas. El cotejo completo se reproduce con `outputs/validacion_enoe_2026t3_20261125/contrastar_sdem_stata.R` en la copia original; evita imprimir respuestas individuales. Se mantiene la advertencia sobre la grafía y la conservación reversible; la solución de codificación sigue pendiente.
+
+El [CSV de la sección Microdatos](https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/microdatos/enoe_2026_trim3_csv.zip) también se descargó y superó la prueba de integridad. El SHA-256 del ZIP es `3710706d01546cda3e1fde23cfe3ad3ea03a568694bdb7d5959fd6a02f516945`. Su archivo SDEM tiene exactamente la misma longitud y SHA-256 (`587b0be80d337ab747087fc1494e5e0e7684c7bda8dc305187ad930e37e7fa37`) que el SDEM del ZIP de Datos abiertos: por tanto, no es una versión alternativa que corrija esos bytes. Las distribuciones DBF y SAV aparecen en el portal, pero no se contrastaron en esta revisión.
+
+El [archivo SPSS oficial](https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/microdatos/enoe_2026_trim3_sav.zip) se descargó y pasó la prueba de integridad: SHA-256 `79d2f536b7debdedb52f6ab5e83dbfd77901c9750bfed245d5948116ce3b5648`. Su SDEM tiene 412008 filas. El contraste completo por llaves se interrumpió por el tiempo de procesamiento; no se obtuvo un resultado sobre sus caracteres y no puede usarse aún para confirmar una conversión. El archivo DBF tampoco se contrastó.
+
+## Contraste de SPSS y DBF: 25 de noviembre de 2026
+
+Se completó el cotejo de `cs_p21_des` y `cs_p23_des` por diez llaves, sin publicar respuestas individuales. En los cuatro archivos hay 412008 filas; las llaves no están duplicadas y se emparejaron completamente.
+
+- **SPSS:** sus dos campos coinciden con la representación reversible del CSV en todas las filas. No resuelve la grafía.
+- **Stata:** se confirmaron las 14 diferencias detectadas anteriormente: ocho en `cs_p21_des` y seis en `cs_p23_des`. En las 14, el texto Stata es un prefijo más corto que el CSV; las pérdidas son de uno o dos caracteres al final. El patrón es compatible con truncamiento al convertir a UTF-8 en campos de ancho fijo, pero el mecanismo no se atribuye como hecho confirmado al INEGI.
+- **DBF:** el [archivo oficial](https://www.inegi.org.mx/contenidos/programas/enoe/15ymas/microdatos/enoe_2026_trim3_dbf.zip) tiene SHA-256 `6d83c20acc793b936cd4160b242b23a15c6b80085c5faa32eed82d12513fddbf` y superó la prueba de integridad. La cabecera de SDEM contiene identificador de idioma `03`, asociado a Windows-1252 según el [código del lector DBF de LibreOffice](https://docs.libreoffice.org/connectivity/html/dbtools_8cxx_source.html). Se cotejaron los campos de texto del DBF con los correspondientes del CSV: hay 458 diferencias en `cs_p21_des` y 74 en `cs_p23_des`; todas las cadenas comparadas tienen la misma longitud por registro. Son los únicos campos DBF de texto de longitud al menos 10. Los bytes del DBF, interpretados con Windows-1252, representan letras acentuadas y eñes donde el CSV muestra otros caracteres.
+
+El contraste revela pérdidas que no se arreglan con una conversión global del CSV: el byte `2D` del CSV corresponde en el DBF tanto a `C1` (Á) como a `CD` (Í), y `2B` corresponde tanto a `C9` (É) como a `DA` (Ú). También se observaron `CB`→`D3`, `D0`→`D1`, `DD`→`ED` y `DF`→`E1`. Las correspondencias describen estos archivos y no prueban por sí solas una regla para otros trimestres o todas las fuentes. En particular, no hay una función uno a uno que restaure los dos signos ambiguos sin información adicional.
+
+**Opción viable para 2026-T3:** obtener los dos campos de texto del DBF oficial, decodificarlos como Windows-1252 y vincularlos al CSV por las llaves verificadas. Esto requiere incorporar una descarga adicional, comprobar la identidad de trimestre y las llaves, rechazar ausencias o duplicados, preservar las columnas y datos restantes, probar formatos y cachés, y advertir claramente la procedencia de esos campos. No se ha implementado aún; tampoco se ha demostrado la misma solución para 2026-T2. Hasta validar su implementación en ambos periodos, se conserva la representación reversible actual y su advertencia.
+
+Los procedimientos reproducibles están en `outputs/validacion_enoe_2026t3_20261125/analizar_diferencias_formatos.R` y `contrastar_sdem_dbf.py` de la copia original. Estos directorios contienen microdatos y deben permanecer fuera del repositorio.
+
+## Implementación y validación de recuperación desde DBF
+
+Se incorporó la descarga del DBF oficial y la sustitución de `cs_p21_des` y `cs_p23_des` para 2026-T2 y T3. La lectura exige el archivo SDEM del trimestre, el indicador DBF de Windows-1252 y la conversión válida a UTF-8. Antes de incorporar los textos se verifica que ambos periodos coincidan con el solicitado y que las diez llaves sean completas, únicas y correspondan en su totalidad. Si falla la descarga, lectura o vinculación, no se sustituye ninguna de las cinco tablas convertidas existentes.
+
+La validación real produjo 417128 registros emparejados en T2 y 412008 en T3; los campos recuperados son UTF-8 válido. Frente al CSV de origen, se modificaron respectivamente 407 y 96 celdas en los dos campos de T2, y 458 y 74 en T3. El DBF de T2 tiene SHA-256 `f3d2cd3103b22c37caea399771ac85375669a063e5a8d461c47018433a523885`; el ZIP superó la prueba de integridad. Estos conteos no validan toda la encuesta ni certifican la exactitud de cada respuesta original.
+
+Se ejecutó `descarga_enoe()` en carpetas aisladas para ambos trimestres, usando copias locales de los ZIP oficiales en lugar de la red: en cada caso procesó las cinco tablas, escribió una marca `texto-dbf-windows1252-v2` con la huella MD5 de SDEM y reutilizó la caché sin nuevas descargas. Las marcas anteriores no se aceptan. Las pruebas automatizadas cubren llaves duplicadas, faltantes o incompletas, periodos erróneos, fallo del DBF, conservación de tablas anteriores y persistencia del texto recuperado en RDS, DTA y Parquet. La red real del DBF se comprobó por separado al descargar ambos ZIP oficiales.
+
+La evidencia agregada y los scripts `validar_recuperacion_dbf.R` y `validar_descarga_dbf_final.R` permanecen en `outputs/validacion_enoe_2026t3_20261125` de la copia original; esa carpeta contiene microdatos y no forma parte del paquete. Las secciones anteriores que califican la recuperación como pendiente son parte del historial de la investigación y quedan superadas por esta sección.
+
+La recuperación con ambos trimestres también se repitió en Windows con configuración regional UTF-8 y produjo los mismos conteos. En formato DTA, las cadenas faltantes se representan como cadenas vacías al leerse con `haven`; RDS y Parquet conservan `NA`. Las pruebas verifican los caracteres recuperados y tienen en cuenta esa representación de faltantes.
+
+La comprobación del paquete en Windows con R 4.6.1, configuración regional UTF-8 y `R CMD check --no-manual` terminó en `Status: OK`, con viñetas y 880 comprobaciones aprobadas; se omitieron cuatro pruebas bajo las condiciones de instalación. La prueba Unicode que necesita el código fuente se ejecutó adicionalmente: se actualizaron tres posiciones de línea de su referencia después de verificar que los 305 literales y sus valores no habían cambiado, y pasó con nueve comprobaciones. En la primera revisión dentro de Google Drive, el entorno creó archivos `desktop.ini` al descomprimir; no estaban en el paquete construido, y la comprobación final se realizó en una carpeta local sin sincronización.
+
+## Recuperación en carga y fusión
+
+La corrección anterior se amplió para que `carga_enoe()` y ambas rutas de `fusion_enoe()` —con CSV en caché o mediante nueva carga— apliquen la misma recuperación y validación que `descarga_enoe()`. Ante un fallo de descarga o de correspondencia del DBF, se detienen sin entregar SDEM alterado. Para T2 y T3, cargar o fusionar vuelve a consultar el DBF oficial aunque los CSV estén en caché; la caché de tablas convertidas de `descarga_enoe()` conserva su marca y evita repetir la descarga cuando es válida.
+
+Se contrastaron ambas columnas con las tablas recuperadas previamente mediante `descarga_enoe()`, usando los ZIP oficiales guardados y sustituyendo únicamente la red por copias locales. La carga coincidió en las 417128 filas de T2 y 412008 de T3. La fusión coincidió con SDEM filtrado en 407107 y 402096 filas, respectivamente. El procedimiento se conserva en `outputs/validacion_enoe_2026t3_20261125/validar_carga_fusion_dbf.R`, fuera del paquete. Las pruebas automatizadas cubren ambos trimestres, lectura rápida y etiquetada, fusión con y sin caché, propagación del tiempo de espera y fallo del DBF.
+
+Tras ampliar la recuperación a carga y fusión, `R CMD check --no-manual` terminó con `Status: OK`: 907 comprobaciones aprobadas y cuatro omitidas por las condiciones de instalación. La prueba Unicode de fuente se ejecutó aparte y pasó con nueve comprobaciones; su referencia solo cambió posiciones de línea después de verificar que los 305 literales y valores permanecían iguales.

@@ -1,3 +1,9 @@
+# renoe 0.3.4
+
+- Incorpora la ENOE 2026-T3, su INPC trimestral y las versiones oficiales de sus documentos; 2026-T4 permanece deshabilitado.
+- Recupera los campos de texto afectados de SDEM de 2026-T2 y T3 desde el DBF oficial al descargar, cargar y fusionar; comprueba llaves y periodo e invalida las cachés convertidas anteriores.
+- Actualiza las pruebas de descarga, recuperación de texto, caché y metadatos.
+
 # renoe 0.3.3
 
 - Sustituye `dineq` por `Hmisc` conservando las distribuciones ponderadas y los quintiles de hogar por ingreso per cápita de 0.3.2.

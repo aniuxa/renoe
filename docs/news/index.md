@@ -1,5 +1,15 @@
 # Changelog
 
+## renoe 0.3.4
+
+- Incorpora la ENOE 2026-T3, su INPC trimestral y las versiones
+  oficiales de sus documentos; 2026-T4 permanece deshabilitado.
+- Recupera los campos de texto afectados de SDEM de 2026-T2 y T3 desde
+  el DBF oficial al descargar, cargar y fusionar; comprueba llaves y
+  periodo e invalida las cachés convertidas anteriores.
+- Actualiza las pruebas de descarga, recuperación de texto, caché y
+  metadatos.
+
 ## renoe 0.3.3
 
 - Sustituye `dineq` por `Hmisc` conservando las distribuciones
@@ -250,7 +260,8 @@ detalle técnico.
 - Se revisaron los imports del paquete para reflejar el uso actual de
   [`sjlabelled::var_labels()`](https://strengejacke.github.io/sjlabelled/reference/set_label.html),
   [`sjlabelled::val_labels()`](https://strengejacke.github.io/sjlabelled/reference/set_labels.html)
-  y `dineq::ntiles.wtd()`.
+  y
+  [`dineq::ntiles.wtd()`](https://rdrr.io/pkg/dineq/man/ntiles.wtd.html).
 - Se actualizaron ejemplos y documentación del flujo de procesamiento
   para incorporar
   [`procesar_contribucion_hogar()`](https://aniuxa.github.io/renoe/reference/procesar_contribucion_hogar.md)

@@ -1,5 +1,5 @@
 # Actualizar solo despues de validar la publicacion y sus cinco tablas.
-.ultimo_periodo_enoe <- c(anio = 2026L, trimestre = 2L)
+.ultimo_periodo_enoe <- c(anio = 2026L, trimestre = 3L)
 
 .validar_periodo_enoe <- function(anio, trimestre, exigir_disponible = TRUE) {
   entero_escalar <- function(x) {

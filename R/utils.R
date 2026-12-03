@@ -85,7 +85,15 @@
   }
 
   # Leer con el encoding correcto
-  encoding <- if (anio >= 2020) "UTF-8" else "latin1"
+  # El CSV de SDEM se conserva reversiblemente hasta sustituir sus dos
+  # campos de texto con el DBF oficial, antes de guardar la cache.
+  encoding <- if (anio == 2026 && trimestre %in% c(2L, 3L) && tabla == "sdem") {
+    "latin1"
+  } else if (anio >= 2020) {
+    "UTF-8"
+  } else {
+    "latin1"
+  }
 
   tryCatch({
     datos <- suppressWarnings(

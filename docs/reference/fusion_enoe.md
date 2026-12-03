@@ -1,7 +1,9 @@
 # Fusionar tablas de la ENOE
 
 Une las tablas de vivienda, hogar, sociodemografico y componentes COE en
-un unico data frame.
+un unico data frame. Para 2026-T2 y T3 recupera el texto de SDEM del DBF
+oficial y comprueba las llaves, tambien cuando los CSV ya estan en
+cache.
 
 ## Usage
 

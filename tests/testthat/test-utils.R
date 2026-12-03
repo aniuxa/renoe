@@ -91,15 +91,17 @@ test_that(".estandarizar_ids normaliza identificadores cve de 2025-T3 en adelant
 test_that("la URL normal de 2026 coincide con los ZIP publicados", {
   t1 <- .construir_url_enoe(2026, 1)
   t2 <- .construir_url_enoe(2026, 2)
+  t3 <- .construir_url_enoe(2026, 3)
   expect_match(t1$url, "conjunto_de_datos_enoe_2026_1t_csv[.]zip$")
   expect_match(t2$url, "conjunto_de_datos_enoe_2026_2t_csv[.]zip$")
+  expect_match(t3$url, "conjunto_de_datos_enoe_2026_3t_csv[.]zip$")
+  expect_identical(t3$prefijo, "enoe")
   expect_identical(t1$prefijo, "enoe")
   expect_identical(t2$prefijo, "enoe")
 })
 
 test_that("las funciones internas no inventan periodos 2026 aún no publicados", {
-  expect_error(.construir_url_enoe(2026, 3), "ultimo validado es 2026-T2")
-  expect_error(.construir_url_enoe(2026, 4), "ultimo validado es 2026-T2")
+  expect_error(.construir_url_enoe(2026, 4), "ultimo validado es 2026-T3")
   expect_error(.construir_url_enoe(2020, 2), "No existe 2020-T2")
 })
 

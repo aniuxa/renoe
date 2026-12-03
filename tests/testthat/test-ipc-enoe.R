@@ -61,13 +61,23 @@ test_that("ipc_enoe informa claves duplicadas y ausentes", {
   )
 })
 
-test_that("el recurso activo cubre 2005-T1 a 2026-T2", {
+test_that("el recurso activo cubre 2005-T1 a 2026-T3", {
   ruta <- system.file("extdata", "ipc.rds", package = "renoe")
   ipc <- readRDS(ruta)
   expect_identical(names(ipc), c("anio", "trim", "ipc"))
-  expect_equal(nrow(ipc), 86L)
+  expect_equal(nrow(ipc), 87L)
   expect_identical(ipc[1, c("anio", "trim")], data.frame(anio = 2005, trim = 1))
-  expect_equal(unname(unlist(ipc[86, c("anio", "trim")])), c(2026, 2))
+  expect_equal(unname(unlist(ipc[87, c("anio", "trim")])), c(2026, 3))
   expect_identical(anyDuplicated(ipc[c("anio", "trim")]), 0L)
   expect_true(all(is.finite(ipc$ipc) & ipc$ipc > 0))
+  expect_equal(ipc$ipc[87], mean(c(145.169, 145.462, 146.075)))
+})
+
+test_that("ipc_enoe incorpora el promedio oficial de 2026-T3", {
+  datos <- data.frame(id = c(2L, 1L))
+  salida <- ipc_enoe(datos, 2026, 3)
+  esperado <- mean(c(145.169, 145.462, 146.075))
+
+  expect_identical(salida$id, datos$id)
+  expect_equal(salida$ipc, rep(esperado, nrow(datos)))
 })
