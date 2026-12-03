@@ -31,6 +31,8 @@
 #' los resultados nuevamente a cada integrante. Debe ejecutarse despues de
 #' `procesar_tiempo()`, `imputa_ingocup()` y
 #' `procesar_contribucion_hogar()`.
+#' Los agregados excluyen al servicio domestico y sus familiares
+#' (`relative == 7`), quienes no reciben indicadores del hogar empleador.
 #'
 #' @param data Data frame individual de ENOE ya procesado.
 #' @param edad_adulta Edad minima para considerar a una persona adulta.
@@ -62,7 +64,7 @@ procesar_cuidado_extra <- function(
     umbral_jornada_muy_alta = 48
 ) {
   requeridas <- c(
-    "anio", "trim", "folio2", "fac", "ent", "edad", "sexo", "clase2",
+    "anio", "trim", "folio2", "fac", "ent", "edad", "sexo", "clase2", "relative",
     "hrsocup", "t_cuidado_directo", "t_cuidado_amplio",
     "jefa_mujer", "jefe_hombre", "h_00_05", "h_06_12", "h_13_17",
     "d_00_05", "d_06_12", "d_13_17"
@@ -73,6 +75,9 @@ procesar_cuidado_extra <- function(
       "Faltan variables requeridas en `data`: ",
       paste(faltantes, collapse = ", ")
     )
+  }
+  if (anyNA(data$relative)) {
+    stop("`relative` no puede tener valores faltantes para identificar integrantes del hogar.", call. = FALSE)
   }
 
   # entidad puede existir como etiqueta adicional, pero no es indispensable.
@@ -103,6 +108,7 @@ procesar_cuidado_extra <- function(
     )
 
   hogares <- trabajo |>
+    dplyr::filter(relative != 7) |>
     dplyr::group_by(anio, trim, folio2) |>
     dplyr::summarise(
       fac_hog = dplyr::first(fac),
@@ -148,8 +154,9 @@ procesar_cuidado_extra <- function(
         any(.adolescente) & !any(.adolescente_cuidado_amplio_medible),
         NA, any(.adolescente_cuidado_amplio)
       ),
-      horas_cuidado_amplio_adolescentes = .sum_condicional(
-        t_cuidado_amplio, .adolescente_cuidado_amplio
+      horas_cuidado_amplio_adolescentes = dplyr::if_else(
+        any(.adolescente) & !any(.adolescente_cuidado_amplio_medible),
+        NA_real_, .sum_condicional(t_cuidado_amplio, .adolescente_cuidado_amplio)
       ),
       n_adolescentes_cuidado_directo = dplyr::if_else(
         any(.adolescente) & !any(.adolescente_cuidado_directo_medible),
@@ -159,8 +166,9 @@ procesar_cuidado_extra <- function(
         any(.adolescente) & !any(.adolescente_cuidado_directo_medible),
         NA, any(.adolescente_cuidado_directo)
       ),
-      horas_cuidado_directo_adolescentes = .sum_condicional(
-        t_cuidado_directo, .adolescente_cuidado_directo
+      horas_cuidado_directo_adolescentes = dplyr::if_else(
+        any(.adolescente) & !any(.adolescente_cuidado_directo_medible),
+        NA_real_, .sum_condicional(t_cuidado_directo, .adolescente_cuidado_directo)
       ),
       .groups = "drop"
     )
@@ -171,6 +179,7 @@ procesar_cuidado_extra <- function(
   hogares <- hogares |>
     dplyr::left_join(
       trabajo |>
+        dplyr::filter(relative != 7) |>
         dplyr::summarise(
           h_00_05 = dplyr::first(h_00_05),
           h_06_12 = dplyr::first(h_06_12),
@@ -217,9 +226,12 @@ procesar_cuidado_extra <- function(
     dplyr::select(-jefa_mujer, -jefe_hombre, -dplyr::starts_with("h_0"),
                   -h_13_17, -dplyr::starts_with("d_0"), -d_13_17)
 
+  variables_hogar <- setdiff(names(hogares), c("anio", "trim", "folio2"))
   resultado <- trabajo |>
     dplyr::select(-dplyr::starts_with(".")) |>
-    dplyr::left_join(hogares, by = c("anio", "trim", "folio2"))
+    dplyr::left_join(hogares, by = c("anio", "trim", "folio2")) |>
+    dplyr::mutate(dplyr::across(dplyr::all_of(variables_hogar),
+      ~ replace(.x, relative == 7, NA)))
 
   resultado <- resultado |>
     sjlabelled::var_labels(

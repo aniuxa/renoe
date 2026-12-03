@@ -52,6 +52,7 @@ test_that('los quintiles conservan 100 distribuciones historicas simuladas', {
 
 test_that('el flujo de hogar conserva los quintiles historicos de 0.3.2', {
   referencia <- readRDS(testthat::test_path('fixtures', 'flujo_contribucion_032.rds'))
+  referencia$datos$relative <- 1L
   salida <- procesar_contribucion_hogar(referencia$datos)
   for (variable in names(referencia$esperado)) {
     expect_identical(as.numeric(salida[[variable]]), referencia$esperado[[variable]], info=variable)
