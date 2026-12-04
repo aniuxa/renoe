@@ -335,7 +335,7 @@ explica el flujo completo, las correcciones de 2020-T1 y 2022-T1, el
 tratamiento del código `9999`, las funciones deprecadas y los cambios
 mínimos necesarios para migrar código escrito para 0.2.0.
 
-# Package index
+# Índice del paquete
 
 ## Descarga, carga y metadatos
 
@@ -431,7 +431,7 @@ mínimos necesarios para migrar código escrito para 0.2.0.
 - [`cmo_to_sinco11_care()`](https://aniuxa.github.io/renoe/reference/cmo_to_sinco11_care.md)
   : Crear un puente CMO-SINCO 2011 para estudiar trabajo de cuidado
 
-# Articles
+# Artículos
 
 ### Uso básico del paquete
 

@@ -4,13 +4,13 @@ Esta funcion agrega una columna llamada `ipc` al objeto fusionado de la
 ENOE, correspondiente al promedio trimestral del Indice de Precios al
 Consumidor (IPC).
 
-## Usage
+## Uso
 
 ``` r
 ipc_enoe(datos_fusionados, anio, trimestre)
 ```
 
-## Arguments
+## Argumentos
 
 - datos_fusionados:
 
@@ -25,11 +25,11 @@ ipc_enoe(datos_fusionados, anio, trimestre)
 
   Trimestre (1 a 4).
 
-## Value
+## Valor
 
 El mismo `data.frame` con una nueva columna `ipc`.
 
-## Details
+## Detalles
 
 El archivo `ipc.rds` debe estar ubicado en `inst/extdata/` y contener
 las columnas numericas `anio`, `trim` e `ipc`, una fila por trimestre.
@@ -37,7 +37,7 @@ La funcion se detiene si el recurso tiene claves duplicadas, valores
 invalidos o no contiene el periodo solicitado; asi se evita propagar
 ingresos deflactados ausentes sin advertencia suficiente.
 
-## See also
+## Ver también
 
 Other procesamiento_enoe:
 [`.armonizar_sinco_enoe_core()`](https://aniuxa.github.io/renoe/reference/dot-armonizar_sinco_enoe_core.md),
@@ -59,7 +59,7 @@ Other procesamiento_enoe:
 [`reglas_enoe()`](https://aniuxa.github.io/renoe/reference/reglas_enoe.md),
 [`sinco2019_to_sinco2011()`](https://aniuxa.github.io/renoe/reference/sinco2019_to_sinco2011.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 if (FALSE) { # \dontrun{

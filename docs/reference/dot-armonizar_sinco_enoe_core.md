@@ -6,7 +6,7 @@ desde 2021-III. Para el ultimo periodo utiliza la tabla de equivalencia
 oficial SINCO 2011-2019 y conserva sin resolver las correspondencias
 multiples.
 
-## Usage
+## Uso
 
 ``` r
 .armonizar_sinco_enoe_core(
@@ -21,7 +21,7 @@ multiples.
 )
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -56,12 +56,12 @@ multiples.
   Si es `TRUE`, devuelve trazabilidad auditable. La salida compacta
   conserva calidad, regla aplicada y motivo de pendiente.
 
-## Value
+## Valor
 
 El data frame con `sinco4d`, `sinco3d`, `sinco2d` y `sinco1d`
 armonizados, ademas de variables de procedencia y calidad.
 
-## References
+## Referencias
 
 INEGI (2020). *Sistema Nacional de Clasificacion de Ocupaciones 2019*.
 Anexo: Tabla de equivalencia SINCO 2011-2019.
@@ -70,7 +70,7 @@ Escoto Castillo, A. y Sanchez Pena, L. (2024). *El riesgo de
 automatizacion en Mexico: diferencias temporales y generacionales entre
 las distintas ocupaciones*. CEPAL. <https://hdl.handle.net/11362/69015>
 
-## See also
+## Ver también
 
 Other procesamiento_enoe:
 [`armonizar_carreras_enoe()`](https://aniuxa.github.io/renoe/reference/armonizar_carreras_enoe.md),
@@ -92,7 +92,7 @@ Other procesamiento_enoe:
 [`reglas_enoe()`](https://aniuxa.github.io/renoe/reference/reglas_enoe.md),
 [`sinco2019_to_sinco2011()`](https://aniuxa.github.io/renoe/reference/sinco2019_to_sinco2011.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 datos <- data.frame(

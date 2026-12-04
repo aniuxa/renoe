@@ -5,7 +5,7 @@ destino. Las condiciones de una misma `regla_id` se combinan con AND y
 las reglas se evaluan por prioridad ascendente. No evalua expresiones R
 arbitrarias.
 
-## Usage
+## Uso
 
 ``` r
 reglas_enoe(
@@ -19,7 +19,7 @@ reglas_enoe(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -56,14 +56,14 @@ reglas_enoe(
 
   Si es `TRUE`, informa reglas omitidas por fase, perfil o circularidad.
 
-## Value
+## Valor
 
 El mismo data frame, sin cambiar filas, con la variable de destino y las
 columnas `regla_enoe_id`, `regla_enoe_perfil`, `regla_enoe_fase`,
 `regla_enoe_evidencia`, `regla_enoe_auxiliares`,
 `regla_enoe_circularidad` y `regla_enoe_aplicada`.
 
-## Details
+## Detalles
 
 Operadores disponibles: `==`, `!=`, `in`, `between`, `is_na` y `not_na`.
 Para `in`, los valores se separan con `|`; para `between`, se
@@ -75,7 +75,7 @@ ocupacion fue armonizada o imputada, la regla se prohibe. Un auxiliar
 con rol `resultado` tambien se prohibe. Esta restriccion evita usar el
 propio resultado para fabricar uno de sus componentes.
 
-## See also
+## Ver también
 
 Other procesamiento_enoe:
 [`.armonizar_sinco_enoe_core()`](https://aniuxa.github.io/renoe/reference/dot-armonizar_sinco_enoe_core.md),
@@ -97,7 +97,7 @@ Other procesamiento_enoe:
 [`procesar_vars_sociodemo()`](https://aniuxa.github.io/renoe/reference/procesar_vars_sociodemo.md),
 [`sinco2019_to_sinco2011()`](https://aniuxa.github.io/renoe/reference/sinco2019_to_sinco2011.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 datos <- data.frame(nivel = c(7, 6), carrera = c(NA, NA))

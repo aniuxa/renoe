@@ -7,7 +7,7 @@ primer trimestre de 2022. Las tablas disponibles son: vivienda (viv),
 hogar (hog), sociodemografica (sdem) y los dos componentes del
 cuestionario de ocupacion (coe1 y coe2).
 
-## Usage
+## Uso
 
 ``` r
 carga_enoe(
@@ -23,7 +23,7 @@ carga_enoe(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - anio:
 
@@ -73,13 +73,13 @@ carga_enoe(
   Cadena opcional para el prefijo de los archivos ("enoe" o "enoen"). Si
   no se indica, se detecta automaticamente.
 
-## Value
+## Valor
 
 Si `list = TRUE`, devuelve una lista con las cinco tablas. Si
 `list = FALSE`, las tablas se cargan al entorno global con nombres como
 `viv2023_t1`, `hog2023_t1`, etc.
 
-## Details
+## Detalles
 
 Esta funcion combina varias operaciones comunes al trabajar con
 microdatos de la ENOE: descarga, extraccion del ZIP, lectura,
@@ -90,7 +90,7 @@ del segundo componente. Para 2026-T2 y T3 recupera los dos campos de
 texto de SDEM del DBF oficial; para ello descarga el DBF aun si el CSV
 esta en cache y comprueba las llaves.
 
-## See also
+## Ver también
 
 [`fusion_enoe`](https://aniuxa.github.io/renoe/reference/fusion_enoe.md),
 [`descarga_enoe`](https://aniuxa.github.io/renoe/reference/descarga_enoe.md),
@@ -102,7 +102,7 @@ Other descarga_documenta_enoe:
 [`fusion_enoe()`](https://aniuxa.github.io/renoe/reference/fusion_enoe.md),
 [`info_trimestre()`](https://aniuxa.github.io/renoe/reference/info_trimestre.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 if (FALSE) { # \dontrun{

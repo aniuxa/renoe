@@ -7,31 +7,31 @@ los quehaceres del hogar y disponibilidad laboral. Los indicadores
 pueden superponerse; la variable `tipo_neet` ofrece una version
 mutuamente excluyente.
 
-## Usage
+## Uso
 
 ``` r
 procesar_estudio_trabajo(data)
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
   Data frame con `clase2`, `cs_p17` y `p2e`.
 
-## Value
+## Valor
 
 El mismo data frame con la clasificacion de estudio y trabajo, el
 indicador general de no estudio y no trabajo, tres indicadores de grupo
 y una tipologia exclusiva.
 
-## Details
+## Detalles
 
 La disponibilidad (`neet_disponible`) se conserva con ese nombre
 descriptivo. Su interpretacion como proxy de desaliento requiere
 justificacion en cada analisis y no es impuesta por esta funcion.
 
-## See also
+## Ver también
 
 Other procesamiento_enoe:
 [`.armonizar_sinco_enoe_core()`](https://aniuxa.github.io/renoe/reference/dot-armonizar_sinco_enoe_core.md),
@@ -53,7 +53,7 @@ Other procesamiento_enoe:
 [`reglas_enoe()`](https://aniuxa.github.io/renoe/reference/reglas_enoe.md),
 [`sinco2019_to_sinco2011()`](https://aniuxa.github.io/renoe/reference/sinco2019_to_sinco2011.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 datos <- data.frame(

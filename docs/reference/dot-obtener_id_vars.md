@@ -2,7 +2,7 @@
 
 Lista completa de variables de identificacion ENOE/ENOEN
 
-## Usage
+## Uso
 
 ``` r
 .obtener_id_vars(anio, trimestre)

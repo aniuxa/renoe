@@ -8,7 +8,7 @@ numericos y usa la clase `haven_labelled`, por lo que el resultado puede
 guardarse como RDS o exportarse a Stata sin convertir las variables en
 factores.
 
-## Usage
+## Uso
 
 ``` r
 aplicar_etiquetas_enoe(
@@ -20,7 +20,7 @@ aplicar_etiquetas_enoe(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -46,17 +46,17 @@ aplicar_etiquetas_enoe(
 
   Si es `TRUE`, informa cuantas etiquetas fueron aplicadas.
 
-## Value
+## Valor
 
 El mismo objeto con atributos `label` y, para variables numericas
 catalogadas, clase `haven_labelled` y etiquetas de valores.
 
-## Details
+## Detalles
 
 Esta funcion esta pensada para la etapa de distribucion o exportacion.
 No es necesario aplicarla antes de cada transformacion analitica.
 
-## Examples
+## Ejemplos
 
 ``` r
 datos_etiquetados <- aplicar_etiquetas_enoe(

@@ -6,7 +6,7 @@ genera campos de formacion comparables. Reconoce el Catalogo de Carreras
 2005 hasta 2012-II, la CMPE 2011 entre 2012-III y 2021-II y la CMPE 2016
 desde 2021-III.
 
-## Usage
+## Uso
 
 ``` r
 armonizar_carreras_enoe(
@@ -26,7 +26,7 @@ armonizar_carreras(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -62,7 +62,7 @@ armonizar_carreras(
   conserva las variables recibidas y el contrato minimo de calidad,
   regla, fase, evidencia, granularidad, auxiliares y pendientes.
 
-## Value
+## Valor
 
 El mismo data frame, sin cambiar el numero de filas, con:
 `clasificador_carrera`, `cs_p14_c_original`, `cs_p14_c_canonica`,
@@ -76,7 +76,7 @@ modales, soporte, destinos posibles, `perfil_armonizacion_carrera`,
 fuente y nivel del resultado, `carrera_asistida_por_ocupacion`,
 `apta_carrera_para_desajuste_horizontal` y `uso_desajuste_horizontal`.
 
-## Details
+## Detalles
 
 La funcion conserva `cs_p14_c` y anade su version original y canonica.
 Las equivalencias del catalogo 2005 se aplican primero por clave
@@ -118,7 +118,7 @@ armonizar SINCO. SCIAN puede auxiliar la ultima etapa si se conserva la
 procedencia, pero la carrera no puede escoger el SINCO usado por el
 indicador principal.
 
-## References
+## Referencias
 
 Montt, G. (2015). The causes and consequences of field-of-study
 mismatch: An analysis using PIAAC. OECD Social, Employment and Migration
@@ -138,7 +138,7 @@ Horizontal mismatch between employment and field of education: Evidence
 from a systematic literature review. Journal of Economic Surveys, 33(2),
 567-603. [doi:10.1111/joes.12271](https://doi.org/10.1111/joes.12271)
 
-## See also
+## Ver también
 
 Other procesamiento_enoe:
 [`.armonizar_sinco_enoe_core()`](https://aniuxa.github.io/renoe/reference/dot-armonizar_sinco_enoe_core.md),
@@ -160,7 +160,7 @@ Other procesamiento_enoe:
 [`reglas_enoe()`](https://aniuxa.github.io/renoe/reference/reglas_enoe.md),
 [`sinco2019_to_sinco2011()`](https://aniuxa.github.io/renoe/reference/sinco2019_to_sinco2011.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 datos <- data.frame(

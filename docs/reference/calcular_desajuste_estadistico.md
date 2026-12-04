@@ -5,7 +5,7 @@ entre la poblacion ocupada. `esco_ref` es una referencia estadistica
 interna, no una norma ocupacional externa. La referencia predeterminada
 es trimestral.
 
-## Usage
+## Uso
 
 ``` r
 calcular_desajuste_estadistico(
@@ -18,7 +18,7 @@ calcular_desajuste_estadistico(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -45,13 +45,13 @@ calcular_desajuste_estadistico(
   Tratamiento de años con menos de cuatro trimestres: `"error"`,
   `"advertir"` o `"permitir"`.
 
-## Value
+## Valor
 
 El mismo data frame, en el mismo orden, con `esco_ref`, `mismatch2` y
 metadatos explicitos del periodo, ponderador, numero de trimestres y
 unidad persona-trimestre.
 
-## Details
+## Detalles
 
 La referencia anual se calcula unicamente sobre datos ya acumulados y su
 unidad es persona-trimestre. La funcion no deduplica personas: la
@@ -64,7 +64,7 @@ El ponderador se elige con `variable_ponderador`. Dividir por una
 constante comun, como cuatro en un año completo, no cambia la media,
 aunque si importa para estimar totales anuales.
 
-## See also
+## Ver también
 
 Other procesamiento_enoe:
 [`.armonizar_sinco_enoe_core()`](https://aniuxa.github.io/renoe/reference/dot-armonizar_sinco_enoe_core.md),
@@ -86,7 +86,7 @@ Other procesamiento_enoe:
 [`reglas_enoe()`](https://aniuxa.github.io/renoe/reference/reglas_enoe.md),
 [`sinco2019_to_sinco2011()`](https://aniuxa.github.io/renoe/reference/sinco2019_to_sinco2011.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 datos <- data.frame(

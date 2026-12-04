@@ -1,7 +1,23 @@
-# Changelog
+# Registro de cambios
 
 ## renoe 0.3.4
 
+- Corrige los ingresos y las horas del hogar: excluye al servicio
+  doméstico y sus familiares de agregados y distribuciones de hogar. Sus
+  indicadores del hogar empleador quedan como faltantes. Los quintiles y
+  productos derivados deben recalcularse con el universo trimestral
+  completo.
+- [`procesar_contribucion_hogar()`](https://aniuxa.github.io/renoe/reference/procesar_contribucion_hogar.md)
+  requiere `relative` sin valores faltantes para identificar a los
+  integrantes; conserva el ingreso per cápita del hogar como criterio de
+  ordenación.
+- Corrige también los conteos y horas de cuidado adicional por hogar
+  para aplicar la misma exclusión;
+  [`procesar_cuidado_extra()`](https://aniuxa.github.io/renoe/reference/procesar_cuidado_extra.md)
+  requiere `relative` sin faltantes.
+- Las horas de cuidado adolescente permanecen faltantes cuando hay
+  adolescentes pero no se cuenta con ninguna medición, en vez de
+  registrarse como cero.
 - Incorpora la ENOE 2026-T3, su INPC trimestral y las versiones
   oficiales de sus documentos; 2026-T4 permanece deshabilitado.
 - Recupera los campos de texto afectados de SDEM de 2026-T2 y T3 desde

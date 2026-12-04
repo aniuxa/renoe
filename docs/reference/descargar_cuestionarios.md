@@ -8,7 +8,7 @@ especificado. Si alguna version documental no esta confirmada, emite una
 advertencia y descarga solo los documentos cuya version esta
 identificada.
 
-## Usage
+## Uso
 
 ``` r
 descargar_cuestionarios(
@@ -19,7 +19,7 @@ descargar_cuestionarios(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - anio:
 
@@ -41,11 +41,11 @@ descargar_cuestionarios(
   Logico. ?Deben sobrescribirse los archivos existentes? (FALSE por
   defecto).
 
-## Value
+## Valor
 
 Vector invisible con las rutas de los archivos descargados.
 
-## See also
+## Ver también
 
 Other descarga_documenta_enoe:
 [`carga_enoe()`](https://aniuxa.github.io/renoe/reference/carga_enoe.md),
@@ -53,7 +53,7 @@ Other descarga_documenta_enoe:
 [`fusion_enoe()`](https://aniuxa.github.io/renoe/reference/fusion_enoe.md),
 [`info_trimestre()`](https://aniuxa.github.io/renoe/reference/info_trimestre.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 if (FALSE) { # \dontrun{

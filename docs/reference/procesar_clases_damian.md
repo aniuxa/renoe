@@ -6,7 +6,7 @@ construye la tipologia de cuatro clases utilizada en la propuesta
 calificado, no manual no calificado, manual calificado y manual no
 calificado.
 
-## Usage
+## Uso
 
 ``` r
 procesar_clases_damian(
@@ -19,7 +19,7 @@ procesar_clases_damian(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -57,21 +57,21 @@ procesar_clases_damian(
 
   Compatibilidad explicita para seleccionar `analysis_legacy`.
 
-## Value
+## Valor
 
 El mismo data frame con `isco88_damian`, `grupo_ocu9_damian`,
 `clase_ocu_damian`, `calificada_damian`, `manual_damian`,
 `supervisa_damian`, `clase_egp13_damian`, sus agrupaciones y variables
 de cobertura y metodo.
 
-## Details
+## Detalles
 
 La correspondencia SINCO 2011-ISCO-88 reproduce, en orden de prioridad,
 el do-file de Gerardo Damian Hernandez `sinco-isco88.do`. Las variables
 auxiliares permiten auditar la cobertura y distinguir asignaciones
 directas de recuperaciones realizadas con el gran grupo SINCO.
 
-## References
+## Referencias
 
 Damian Hernandez, G. (2026). *Quince años de trabajo femenino en Mexico:
 tipo de hogar y clase ocupacional, 2005-2020*. Propuesta de capitulo
@@ -80,7 +80,7 @@ para el proyecto PAPIIT IN305925.
 Solis, P., Chavez Molina, E. y Cobos, D. (2019). Propuesta de adaptacion
 del esquema EGP para America Latina, citada en el programa original.
 
-## See also
+## Ver también
 
 Other procesamiento_enoe:
 [`.armonizar_sinco_enoe_core()`](https://aniuxa.github.io/renoe/reference/dot-armonizar_sinco_enoe_core.md),
@@ -102,7 +102,7 @@ Other procesamiento_enoe:
 [`reglas_enoe()`](https://aniuxa.github.io/renoe/reference/reglas_enoe.md),
 [`sinco2019_to_sinco2011()`](https://aniuxa.github.io/renoe/reference/sinco2019_to_sinco2011.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 datos <- data.frame(

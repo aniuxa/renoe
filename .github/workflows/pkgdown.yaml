@@ -22,8 +22,14 @@ jobs:
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
+      LANG: es_MX.UTF-8
+      LC_ALL: es_MX.UTF-8
+      LANGUAGE: es
     steps:
       - uses: actions/checkout@v4
+
+      - name: Preparar configuración regional en español
+        run: sudo locale-gen es_MX.UTF-8
 
       - uses: r-lib/actions/setup-pandoc@v2
 

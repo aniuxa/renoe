@@ -7,13 +7,13 @@ zona economica regional. `zona_econ` sigue una regionalizacion analitica
 de ocho zonas documentada en `clasificacion_region_socioeconomica.csv`;
 no representa una clasificacion territorial oficial unica.
 
-## Usage
+## Uso
 
 ``` r
 procesar_vars_sociodemo(data, anio, trimestre)
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -28,11 +28,11 @@ procesar_vars_sociodemo(data, anio, trimestre)
 
   Trimestre numerico (1-4).
 
-## Value
+## Valor
 
 Un data frame con variables sociodemograficas procesadas y etiquetadas.
 
-## See also
+## Ver también
 
 Other procesamiento_enoe:
 [`.armonizar_sinco_enoe_core()`](https://aniuxa.github.io/renoe/reference/dot-armonizar_sinco_enoe_core.md),
@@ -54,7 +54,7 @@ Other procesamiento_enoe:
 [`reglas_enoe()`](https://aniuxa.github.io/renoe/reference/reglas_enoe.md),
 [`sinco2019_to_sinco2011()`](https://aniuxa.github.io/renoe/reference/sinco2019_to_sinco2011.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 if (FALSE) { # \dontrun{

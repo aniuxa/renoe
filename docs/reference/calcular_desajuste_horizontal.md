@@ -5,13 +5,13 @@ mexicana aceptada. Separa la base ocupada, el universo al que aplica y
 el universo clasificable. SINCO `999` permanece pendiente y nunca cuenta
 como desajuste.
 
-## Usage
+## Uso
 
 ``` r
 calcular_desajuste_horizontal(data, inicio = 20143L, matriz = NULL)
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -27,12 +27,12 @@ calcular_desajuste_horizontal(data, inicio = 20143L, matriz = NULL)
 
   Ruta alternativa a la matriz, principalmente para pruebas.
 
-## Value
+## Valor
 
 El data frame con las variantes estricta y amplia, indicadores de
 universo y una razon trazable de no clasificacion.
 
-## See also
+## Ver también
 
 Other procesamiento_enoe:
 [`.armonizar_sinco_enoe_core()`](https://aniuxa.github.io/renoe/reference/dot-armonizar_sinco_enoe_core.md),

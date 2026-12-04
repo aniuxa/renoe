@@ -2,7 +2,7 @@
 
 Descomprension de archivos
 
-## Usage
+## Uso
 
 ``` r
 .extraer_zip_enoe(zipfile, exdir)

@@ -36,11 +36,23 @@ if (!file.exists(cff_path)) {
   if (!identical(as.character(cff$version), version)) {
     fail("CITATION.cff: esperaba ", version, "; encontró ", as.character(cff$version), ".")
   }
+  if (!identical(as.character(cff$`preferred-citation`$version), version)) {
+    fail("CITATION.cff: la versión de la cita preferida no coincide con ", version, ".")
+  }
 }
 
 citation_path <- file.path(root, "inst", "CITATION")
 if (!file.exists(citation_path)) fail("Falta inst/CITATION.") else {
   assert_one_version("inst/CITATION", read_utf8(citation_path))
+  referencia <- tryCatch(utils::readCitationFile(citation_path), error = identity)
+  if (inherits(referencia, "error")) {
+    fail("inst/CITATION no se puede interpretar.")
+  } else {
+    bibtex <- paste(as.character(utils::toBibtex(referencia)), collapse = "\n")
+    if (!grepl("@[A-Za-z]+[{][A-Za-z0-9][A-Za-z0-9:_./+-]*,", bibtex, perl = TRUE)) {
+      fail("inst/CITATION: la entrada BibTeX necesita una clave no vacía.")
+    }
+  }
 }
 for (name in c("README.Rmd", "README.md")) {
   path <- file.path(root, name)

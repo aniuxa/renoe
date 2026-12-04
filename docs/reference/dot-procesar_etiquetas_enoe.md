@@ -2,7 +2,7 @@
 
 Procesamiento de etiquetas y metadatos
 
-## Usage
+## Uso
 
 ``` r
 .procesar_etiquetas_enoe(datos, tabla, anio, trimestre, unzip_dir, prefijo)

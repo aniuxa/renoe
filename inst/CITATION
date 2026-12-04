@@ -2,6 +2,7 @@ citHeader("Para citar renoe en publicaciones, por favor use:")
 
 bibentry(
   bibtype = "Manual",
+  key = "Escoto2026renoe034",
   title = paste(
     "renoe: Herramientas para trabajar con la Encuesta Nacional de",
     "Ocupaci\u00F3n y Empleo (ENOE) desde 2005"

@@ -5,7 +5,7 @@ la precedencia acordada: oficial, panel, auxiliares ENOE/SCIAN, consenso
 y reglas de la autora o el autor. Una capa solo completa valores
 faltantes y nunca reescribe una asignacion de una capa anterior.
 
-## Usage
+## Uso
 
 ``` r
 procesar_clasificaciones_reproducibles(
@@ -17,7 +17,7 @@ procesar_clasificaciones_reproducibles(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -43,12 +43,12 @@ procesar_clasificaciones_reproducibles(
   resultados oficiales; `integrated_accepted` aplica la cascada
   aceptada; `analysis_legacy` habilita ademas rescates historicos.
 
-## Value
+## Valor
 
 El data frame con las clasificaciones y, para cada salida, columnas
 terminadas en `_capa`, `_regla_id` y `_nivel_digitos`.
 
-## Details
+## Detalles
 
 Teletrabajo y cuidados se calculan con el catalogo observado
 correspondiente al periodo. Las salidas de Damian se calculan primero

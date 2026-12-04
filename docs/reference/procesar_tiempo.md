@@ -7,13 +7,13 @@ realizada con duracion desconocida (98), realizacion desconocida (99),
 reactivo no seleccionado y reactivo que no existe en la version del
 instrumento.
 
-## Usage
+## Uso
 
 ``` r
 procesar_tiempo(data, anio, trimestre)
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -29,12 +29,12 @@ procesar_tiempo(data, anio, trimestre)
 
   Trimestre 1-4, usado si faltan metadatos en `data`.
 
-## Value
+## Valor
 
 El mismo data frame, en el mismo orden, con duraciones, estados de
 medicion, version del instrumento y agregados conceptuales.
 
-## Details
+## Detalles
 
 La bateria cambio en 2013. Hasta 2012 contiene seis actividades y el
 reactivo de cuidado incluye los traslados. Desde 2013 contiene ocho:
@@ -52,7 +52,7 @@ elimina la ruptura de medicion observada en 2013; `t_total_instrumento`
 suma todos los reactivos no educativos disponibles en cada version y,
 por ello, no debe usarse como serie homogenea.
 
-## See also
+## Ver también
 
 Other procesamiento_enoe:
 [`.armonizar_sinco_enoe_core()`](https://aniuxa.github.io/renoe/reference/dot-armonizar_sinco_enoe_core.md),

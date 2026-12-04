@@ -5,7 +5,7 @@ ingreso mediante regresiones cuantilicas. Clasifica en memoria; no
 descarga, escribe ni reconstruye microdatos. Los modelos pertenecen al
 proyecto del articulo.
 
-## Usage
+## Uso
 
 ``` r
 procesar_cuidado_remunerado(
@@ -20,7 +20,7 @@ procesar_cuidado_remunerado(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -51,12 +51,12 @@ procesar_cuidado_remunerado(
 
   Valor que identifica personas ocupadas.
 
-## Value
+## Valor
 
 El data frame con clasificacion y trazabilidad del cuidado. Recalcula
 las salidas propias del modulo si existen; preserva los insumos.
 
-## Details
+## Detalles
 
 Cuando detecta la salida completa de
 [`armonizar_sinco()`](https://aniuxa.github.io/renoe/reference/armonizar_sinco.md),
@@ -83,13 +83,13 @@ separa la posicion remunerada, la posicion explicita sin pago y la
 evidencia de ingreso observado o imputado. Un ingreso imputado positivo
 nunca se presenta como remuneracion observada.
 
-## See also
+## Ver también
 
 Other cuidado_remunerado:
 [`class_cuidado_rem()`](https://aniuxa.github.io/renoe/reference/class_cuidado_rem.md),
 [`cmo_to_sinco11_care()`](https://aniuxa.github.io/renoe/reference/cmo_to_sinco11_care.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 x <- data.frame(p3coe = c(2331, 4111), p4a = c(6111, 6111), clase2 = 1)
