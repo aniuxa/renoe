@@ -70,7 +70,7 @@ jobs:
           expected <- unname(read.dcf("DESCRIPTION", fields = "Version")[[1L]])
           stopifnot(as.character(utils::packageVersion("renoe")) == expected)
           citation_text <- paste(format(utils::citation("renoe")), collapse = " ")
-          stopifnot(grepl(paste("R package version", expected), citation_text, fixed = TRUE))
+          stopifnot(grepl(paste("Paquete de R, versión", expected), citation_text, fixed = TRUE))
 
       - name: Reconstruir pkgdown desde el mismo commit
         shell: Rscript {0}
