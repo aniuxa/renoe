@@ -3,6 +3,8 @@
 #' Descarga automaticamente los cuestionarios en PDF y los descriptores de archivos (FD) correspondientes
 #' a un trimestre especifico de la ENOE, basandose en la informacion de versiones. Los archivos se almacenan
 #' en una carpeta unica con nombre `docs_{anio}_{trim}` dentro del directorio especificado.
+#' Si alguna version documental no esta confirmada, emite una advertencia y
+#' descarga solo los documentos cuya version esta identificada.
 #'
 #' @encoding UTF-8
 #' @param anio Año del trimestre (2005-2024). Debe ser un valor numerico entre 2005 y 2024.
@@ -32,6 +34,17 @@ descargar_cuestionarios <- function(anio, trimestre,
 
   meta <- info_trimestre(anio, trimestre)
   if (is.null(meta)) stop("Trimestre no disponible")
+  versiones_pendientes <- c("coe_v", "sdem_v", "fd")[
+    vapply(meta[c("coe_v", "sdem_v", "fd")], function(x) {
+      length(x) != 1L || is.na(x) || !nzchar(trimws(as.character(x)))
+    }, logical(1))
+  ]
+  if (length(versiones_pendientes)) {
+    warning("Versiones documentales no confirmadas para ", anio, "-T", trimestre,
+            ": ", paste(versiones_pendientes, collapse = ", "),
+            ". Solo se descargaran los documentos con version confirmada.",
+            call. = FALSE)
+  }
 
   # Directorio unico para el trimestre
   carpeta_destino <- file.path(destino, paste0("docs_", anio, "_", trimestre))

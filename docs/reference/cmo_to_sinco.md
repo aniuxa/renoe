@@ -6,7 +6,7 @@ correspondencia con codigos SINCO 2011 (3 y 4 digitos), usando una tabla
 de equivalencias incluida en el paquete. La cobertura depende del nivel
 de desagregacion y de las capas seleccionadas.
 
-## Usage
+## Uso
 
 ``` r
 cmo_to_sinco(
@@ -19,7 +19,7 @@ cmo_to_sinco(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -57,12 +57,12 @@ cmo_to_sinco(
   [`procesar_clasificaciones_reproducibles()`](https://aniuxa.github.io/renoe/reference/procesar_clasificaciones_reproducibles.md);
   no aumenta la desagregacion SINCO identificada por esta funcion.
 
-## Value
+## Valor
 
 El `data.frame` original con columnas adicionales: `cmo_4d`, `sinco4d` y
 `sinco3d`.
 
-## Examples
+## Ejemplos
 
 ``` r
 datos <- data.frame(p3coe = c(1101, 1102, 1167))

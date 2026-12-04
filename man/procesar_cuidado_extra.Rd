@@ -34,6 +34,8 @@ Construye indicadores individuales auxiliares, los agrega por hogar y une
 los resultados nuevamente a cada integrante. Debe ejecutarse despues de
 \code{procesar_tiempo()}, \code{imputa_ingocup()} y
 \code{procesar_contribucion_hogar()}.
+Los agregados excluyen al servicio domestico y sus familiares
+(\code{relative == 7}), quienes no reciben indicadores del hogar empleador.
 }
 \examples{
 \dontrun{

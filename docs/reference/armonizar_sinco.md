@@ -9,7 +9,7 @@ oficialmente a 9999 entre catalogos, pero
 impiden tratarla como ocupacion sustantivamente identificada en
 clasificaciones derivadas.
 
-## Usage
+## Uso
 
 ``` r
 armonizar_sinco(
@@ -21,7 +21,7 @@ armonizar_sinco(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - datos:
 

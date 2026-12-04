@@ -7,11 +7,16 @@
 #' @details
 #' Los quintiles de ingreso del hogar usan una observacion y factor por hogar,
 #' ordenados por ingreso del hogar per capita. Los cortes ponderados conservan
-#' el comportamiento de dineq 0.1.0; los empates permanecen juntos.
+#' el comportamiento de dineq 0.1.0; los empates permanecen juntos. El ingreso
+#' y las horas del hogar excluyen al servicio domestico y sus familiares
+#' (`relative == 7`), igual que el tamano del hogar. Estas personas no reciben
+#' indicadores del hogar empleador, pues su propio hogar no esta identificado.
+#' Para calcular correctamente ingresos, horas y cortes, proporcione todos los
+#' integrantes y hogares del trimestre antes de filtrar la poblacion de analisis.
 #'
 #' @param data Un data frame que contenga, al menos, las variables `ingocup_imp`,
 #'   `ipc`, `hrsocup`, `t_trabajo_hogar_armonizado`, `t_total_instrumento`, `folio2`,
-#'   `tam_hog` y
+#'   `tam_hog`, `relative` y
 #'   `fac`.
 #'
 #' @return Un data frame con variables derivadas sobre contribucion economica y
@@ -30,7 +35,7 @@ procesar_contribucion_hogar <- function(data) {
 
   vars_requeridas <- c(
     "ingocup_imp", "ipc", "hrsocup", "t_trabajo_hogar_armonizado", "t_total_instrumento",
-    "folio2", "tam_hog", "fac"
+    "folio2", "tam_hog", "fac", "relative"
   )
 
   faltantes <- setdiff(vars_requeridas, names(data))
@@ -42,12 +47,18 @@ procesar_contribucion_hogar <- function(data) {
     )
   }
 
+  if (anyNA(data$relative)) {
+    stop("`relative` no puede tener valores faltantes para identificar integrantes del hogar.", call. = FALSE)
+  }
+  data <- dplyr::ungroup(data)
+
   # En bases apiladas, folio2 solo no identifica de manera unica al hogar.
   # Conservamos compatibilidad con bases de un trimestre sin anio/trim.
   claves_periodo <- intersect(c("anio", "trim"), names(data))
   claves_hogar <- c(claves_periodo, "folio2")
 
   factores_hogar <- data %>%
+    dplyr::filter(relative != 7) %>%
     dplyr::group_by(dplyr::across(dplyr::all_of(claves_hogar))) %>%
     dplyr::summarise(
       n_fac = dplyr::n_distinct(fac, na.rm = FALSE),
@@ -59,6 +70,10 @@ procesar_contribucion_hogar <- function(data) {
 
   sumar_observados <- function(x) {
     if (all(is.na(x))) NA_real_ else sum(x, na.rm = TRUE)
+  }
+  quintiles_disponibles <- function(x, weights) {
+    if (!any(!is.na(x) & !is.na(weights))) return(rep(NA_real_, length(x)))
+    .quintiles_ponderados(x, n = 5, weights = weights)
   }
 
   data <- data %>%
@@ -76,6 +91,7 @@ procesar_contribucion_hogar <- function(data) {
     )
 
   hogares <- data %>%
+    dplyr::filter(relative != 7) %>%
     dplyr::group_by(dplyr::across(dplyr::all_of(claves_hogar))) %>%
     dplyr::summarise(
       fac_hog = dplyr::first(fac),
@@ -103,11 +119,11 @@ procesar_contribucion_hogar <- function(data) {
   }
   hogares <- hogares %>%
     dplyr::mutate(
-      quintil_ing_hog_pc = .quintiles_ponderados(
-        ing_hog_pc, n = 5, weights = fac_hog
+      quintil_ing_hog_pc = quintiles_disponibles(
+        ing_hog_pc, weights = fac_hog
       ),
-      quintil_norem_pc_armonizado = .quintiles_ponderados(
-        norem_pc_armonizado, n = 5, weights = fac_hog
+      quintil_norem_pc_armonizado = quintiles_disponibles(
+        norem_pc_armonizado, weights = fac_hog
       )
     ) %>%
     dplyr::ungroup() %>%
@@ -116,6 +132,10 @@ procesar_contribucion_hogar <- function(data) {
   data <- data %>%
     dplyr::left_join(hogares, by = claves_hogar) %>%
     dplyr::mutate(
+      dplyr::across(dplyr::all_of(c("ing_hog", "norem_hog_armonizado",
+        "norem_hog_instrumento", "ing_hog_pc", "norem_pc_armonizado",
+        "quintil_ing_hog_pc", "quintil_norem_pc_armonizado")),
+        ~ dplyr::if_else(relative == 7, NA_real_, as.numeric(.x))),
       ing_hog_pc_sego = dplyr::if_else(
         !is.na(tam_hog) & tam_hog > 0 & !is.na(ing_hog),
         (ing_hog - ing_mensual_ipc) / tam_hog, NA_real_
@@ -130,8 +150,8 @@ procesar_contribucion_hogar <- function(data) {
       quintil_ing_ind = .quintiles_ponderados(
         ing_mensual_ipc, n = 5, weights = fac
       ),
-      quintil_ing_hog_pc_sego = .quintiles_ponderados(
-        ing_hog_pc_sego, n = 5, weights = fac
+      quintil_ing_hog_pc_sego = quintiles_disponibles(
+        ing_hog_pc_sego, weights = dplyr::if_else(relative != 7, as.numeric(fac), NA_real_)
       )
     ) %>%
     dplyr::ungroup() %>%

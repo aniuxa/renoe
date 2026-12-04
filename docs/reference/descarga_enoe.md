@@ -2,9 +2,12 @@
 
 Descarga los archivos comprimidos de microdatos de la ENOE desde el
 sitio del INEGI, los descomprime y guarda las tablas en el formato
-especificado.
+especificado. Para 2026-T2 y T3, la cache convertida se reutiliza solo
+si conserva una marca y huella de la recuperacion de texto desde el DBF
+oficial. En formato DTA, Stata representa los valores de texto faltantes
+como cadenas vacias.
 
-## Usage
+## Uso
 
 ``` r
 descarga_enoe(
@@ -18,7 +21,7 @@ descarga_enoe(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - anio:
 
@@ -65,7 +68,7 @@ descarga_enoe(
 
   Logico. Si TRUE (por defecto), usa archivos en cache si existen.
 
-## See also
+## Ver también
 
 Other descarga_documenta_enoe:
 [`carga_enoe()`](https://aniuxa.github.io/renoe/reference/carga_enoe.md),
@@ -73,7 +76,7 @@ Other descarga_documenta_enoe:
 [`fusion_enoe()`](https://aniuxa.github.io/renoe/reference/fusion_enoe.md),
 [`info_trimestre()`](https://aniuxa.github.io/renoe/reference/info_trimestre.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 if (FALSE) { # \dontrun{

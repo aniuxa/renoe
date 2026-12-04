@@ -6,7 +6,7 @@ ocupaciones de cuidado, industria del cuidado y la posicion resultante
 del trabajador en la economia del cuidado. La pertenencia a este
 conjunto no implica por si sola que se observe remuneracion positiva.
 
-## Usage
+## Uso
 
 ``` r
 class_cuidado_rem(
@@ -21,7 +21,7 @@ class_cuidado_rem(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -58,12 +58,12 @@ class_cuidado_rem(
   Si es TRUE, el llamador ya resolvio el remanente CMO antes de entrar y
   no se emite la advertencia de omision.
 
-## Value
+## Valor
 
 El mismo data frame con `class_ocu`, `isco_care`, `care_industry`,
 `care_w`, `trabajo_cuidado_mercado`, `cuida_1d` y banderas de medicion.
 
-## Details
+## Detalles
 
 La funcion detecta automaticamente el clasificador por periodo. Entre
 2005-I y 2012-II aplica el puente analitico
@@ -72,13 +72,13 @@ desde 2012-III utiliza SINCO. La concordancia CMO-SINCO no es biunivoca,
 por lo que conserva sus banderas de calidad y no debe interpretarse como
 una conversion oficial exacta para otros usos.
 
-## See also
+## Ver también
 
 Other cuidado_remunerado:
 [`cmo_to_sinco11_care()`](https://aniuxa.github.io/renoe/reference/cmo_to_sinco11_care.md),
 [`procesar_cuidado_remunerado()`](https://aniuxa.github.io/renoe/reference/procesar_cuidado_remunerado.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 if (FALSE) { # \dontrun{

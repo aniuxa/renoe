@@ -4,13 +4,13 @@ El periodo se infiere de `anio` y `trim` cuando no se declara
 expresamente. Conserva `p4a` observado y toda la procedencia del
 adaptador SCIAN.
 
-## Usage
+## Uso
 
 ``` r
 armonizar_scian(datos, ...)
 ```
 
-## Arguments
+## Argumentos
 
 - datos:
 

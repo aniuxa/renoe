@@ -22,8 +22,14 @@ jobs:
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
+      LANG: es_MX.UTF-8
+      LC_ALL: es_MX.UTF-8
+      LANGUAGE: es
     steps:
       - uses: actions/checkout@v4
+
+      - name: Preparar configuración regional en español
+        run: sudo locale-gen es_MX.UTF-8
 
       - uses: r-lib/actions/setup-pandoc@v2
 
@@ -64,7 +70,7 @@ jobs:
           expected <- unname(read.dcf("DESCRIPTION", fields = "Version")[[1L]])
           stopifnot(as.character(utils::packageVersion("renoe")) == expected)
           citation_text <- paste(format(utils::citation("renoe")), collapse = " ")
-          stopifnot(grepl(paste("R package version", expected), citation_text, fixed = TRUE))
+          stopifnot(grepl(paste("Paquete de R, versión", expected), citation_text, fixed = TRUE))
 
       - name: Reconstruir pkgdown desde el mismo commit
         shell: Rscript {0}

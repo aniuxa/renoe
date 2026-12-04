@@ -3,13 +3,13 @@
 Consulta la informacion sobre que versiones de cuestionarios (COE, SDEM,
 FD) corresponden a un trimestre especifico de la ENOE.
 
-## Usage
+## Uso
 
 ``` r
 info_trimestre(anio, trimestre)
 ```
 
-## Arguments
+## Argumentos
 
 - anio:
 
@@ -21,7 +21,7 @@ info_trimestre(anio, trimestre)
   Numero del trimestre (1-4). Donde 1 = ENE-MAR, 2 = ABR-JUN, 3 =
   JUL-SEP, 4 = OCT-DIC.
 
-## Value
+## Valor
 
 Un data.frame con 6 columnas:
 
@@ -47,12 +47,14 @@ Un data.frame con 6 columnas:
 
 - encoding:
 
-  Encoding recomendado para los archivos
+  Codificacion de origen; `mixta` indica CSV SDEM alterado y
+  recuperacion de texto desde DBF
 
 Retorna NULL si no se encuentra informacion para el trimestre
-especificado.
+especificado. Una version documental sin confirmar se indica con `NA`;
+el tipo de cuestionario puede estar disponible aunque falte esa version.
 
-## See also
+## Ver también
 
 Other descarga_documenta_enoe:
 [`carga_enoe()`](https://aniuxa.github.io/renoe/reference/carga_enoe.md),
@@ -60,7 +62,7 @@ Other descarga_documenta_enoe:
 [`descargar_cuestionarios()`](https://aniuxa.github.io/renoe/reference/descargar_cuestionarios.md),
 [`fusion_enoe()`](https://aniuxa.github.io/renoe/reference/fusion_enoe.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 # Consultar informacion para el primer trimestre de 2020

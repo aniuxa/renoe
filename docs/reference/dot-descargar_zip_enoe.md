@@ -2,7 +2,7 @@
 
 Descarga robusta de archivos ZIP
 
-## Usage
+## Uso
 
 ``` r
 .descargar_zip_enoe(

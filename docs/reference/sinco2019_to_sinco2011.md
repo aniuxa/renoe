@@ -6,7 +6,7 @@ La tabla conserva todas las relaciones uno-a-varios. Por defecto, la
 funcion no elige arbitrariamente un destino cuando el codigo SINCO 2019
 tiene mas de una equivalencia en SINCO 2011.
 
-## Usage
+## Uso
 
 ``` r
 sinco2019_to_sinco2011(
@@ -18,7 +18,7 @@ sinco2019_to_sinco2011(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -46,17 +46,17 @@ sinco2019_to_sinco2011(
   Si es `FALSE`, detiene la ejecucion cuando alguna variable de salida
   ya existe.
 
-## Value
+## Valor
 
 El mismo data frame con `sinco2019_original`, `sinco2011`,
 `sinco2011_n_destinos` y `sinco2011_calidad`.
 
-## References
+## Referencias
 
 INEGI (2020). *Sistema Nacional de Clasificacion de Ocupaciones 2019*.
 Anexo: Tabla de equivalencia SINCO 2011-2019.
 
-## See also
+## Ver también
 
 Other procesamiento_enoe:
 [`.armonizar_sinco_enoe_core()`](https://aniuxa.github.io/renoe/reference/dot-armonizar_sinco_enoe_core.md),
@@ -78,7 +78,7 @@ Other procesamiento_enoe:
 [`procesar_vars_sociodemo()`](https://aniuxa.github.io/renoe/reference/procesar_vars_sociodemo.md),
 [`reglas_enoe()`](https://aniuxa.github.io/renoe/reference/reglas_enoe.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 datos <- data.frame(ocupacion = c(2433, 2423, 2429, NA))

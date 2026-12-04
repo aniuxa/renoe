@@ -7,8 +7,10 @@ de
 [`imputa_ingocup()`](https://aniuxa.github.io/renoe/reference/imputa_ingocup.md)
 y
 [`procesar_contribucion_hogar()`](https://aniuxa.github.io/renoe/reference/procesar_contribucion_hogar.md).
+Los agregados excluyen al servicio domestico y sus familiares
+(`relative == 7`), quienes no reciben indicadores del hogar empleador.
 
-## Usage
+## Uso
 
 ``` r
 procesar_cuidado_extra(
@@ -21,7 +23,7 @@ procesar_cuidado_extra(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -47,11 +49,11 @@ procesar_cuidado_extra(
 
   Horas semanales que definen jornada mayor a 48.
 
-## Value
+## Valor
 
 El mismo data frame individual con variables del hogar anadidas.
 
-## References
+## Referencias
 
 Escoto, Ana (2026, 4 de junio). *Transversalidad del derecho al cuidado:
 tensiones y desafios* (ponencia). Mesa 1 del conversatorio *?Una cancha
@@ -59,7 +61,7 @@ pareja? Escuela, cuidado y fragmentacion de derechos*, El Colegio de
 Mexico. Transmision oficial:
 <https://www.youtube.com/watch?v=fdpzAe6IYBc>
 
-## See also
+## Ver también
 
 Other procesamiento_enoe:
 [`.armonizar_sinco_enoe_core()`](https://aniuxa.github.io/renoe/reference/dot-armonizar_sinco_enoe_core.md),
@@ -81,7 +83,7 @@ Other procesamiento_enoe:
 [`reglas_enoe()`](https://aniuxa.github.io/renoe/reference/reglas_enoe.md),
 [`sinco2019_to_sinco2011()`](https://aniuxa.github.io/renoe/reference/sinco2019_to_sinco2011.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 if (FALSE) { # \dontrun{

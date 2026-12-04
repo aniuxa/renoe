@@ -5,9 +5,12 @@
 fusión, procesamiento y análisis de los microdatos de la Encuesta
 Nacional de Ocupación y Empleo (ENOE) del INEGI desde 2005.
 
-La versión 0.3.3 cubre los trimestres habilitados desde 2005-T1 hasta
-2026-T2. En 2026 están publicados y auditados T1 y T2; T3 y T4
-permanecen deshabilitados hasta su publicación y validación.
+La versión 0.3.4 cubre los trimestres habilitados desde 2005-T1 hasta
+2026-T3, excepto 2020-T2. El cuarto trimestre de 2026 permanece
+deshabilitado hasta su publicación y validación. El cuestionario COE
+básico de 2026-T3 corresponde a la versión v7 y el descriptor a v5. En
+SDEM de 2026-T2 y T3 se recuperan dos campos de texto del DBF oficial,
+tras comprobar que sus llaves y periodo coincidan con el CSV.
 
 Permite trabajar de forma reproducible y eficiente con los datos de los
 distintos trimestres y formatos de cuestionario (básico o ampliado),
@@ -269,8 +272,8 @@ Si utilizas el paquete `renoe` en tus investigaciones o publicaciones,
 por favor cita de la siguiente manera:
 
 > Escoto, A. (2026). *renoe: Herramientas para trabajar con la Encuesta
-> Nacional de Ocupación y Empleo (ENOE) desde 2005*. R package version
-> 0.3.3. <https://aniuxa.github.io/renoe/>
+> Nacional de Ocupación y Empleo (ENOE) desde 2005*. Paquete de R, versión
+> 0.3.4. <https://aniuxa.github.io/renoe/>
 
 También puedes usar la función `citation("renoe")` en R para obtener la
 referencia en formato BibTeX.
@@ -292,6 +295,9 @@ escenarios: `official_strict`, `integrated_accepted` o
 pública, la cita, los títulos de migración, la organización de la
 referencia y etiquetas visibles como “año”. No cambia la API ni los
 resultados analíticos de 0.3.1.
+
+**renoe 0.3.4.** Incorpora 2026-T3 y su IPC; recupera el texto de SDEM
+desde el DBF oficial en 2026-T2 y T3.
 
 **renoe 0.3.3.** Sustituye la dependencia archivada `dineq` por `Hmisc`
 conservando los quintiles de hogar por ingreso per cápita, y refuerza la

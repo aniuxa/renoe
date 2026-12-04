@@ -4,13 +4,13 @@ Funcion auxiliar construida para armonizar las ocupaciones necesarias en
 el analisis longitudinal del trabajo de cuidado de mercado. Se basa en
 el do-file `cmo a sinco11.do` preparado por Damian (2026).
 
-## Usage
+## Uso
 
 ``` r
 cmo_to_sinco11_care(data, variable_cmo = "p3coe", sobrescribir = TRUE)
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -25,12 +25,12 @@ cmo_to_sinco11_care(data, variable_cmo = "p3coe", sobrescribir = TRUE)
   Si es FALSE, detiene la ejecucion cuando ya existen las variables de
   salida.
 
-## Value
+## Valor
 
 El data frame con `cmo_original`, `sinco11`, `sinco3d`,
 `sinco11_n_destinos` y `sinco11_calidad`.
 
-## Details
+## Detalles
 
 No es una conversion oficial, general ni biunivoca entre CMO y SINCO
 2011. No debe utilizarse para afirmar que todas las personas recibieron
@@ -47,13 +47,13 @@ categorias amplias: si los destinos coinciden en la misma categoria de
 cuidado puede utilizarse esa categoria; si discrepan, se requiere una
 regla analitica explicita.
 
-## See also
+## Ver también
 
 Other cuidado_remunerado:
 [`class_cuidado_rem()`](https://aniuxa.github.io/renoe/reference/class_cuidado_rem.md),
 [`procesar_cuidado_remunerado()`](https://aniuxa.github.io/renoe/reference/procesar_cuidado_remunerado.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 if (FALSE) { # \dontrun{

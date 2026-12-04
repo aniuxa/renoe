@@ -2,7 +2,7 @@
 
 Estandariza variables de identificacion
 
-## Usage
+## Uso
 
 ``` r
 .estandarizar_ids(df, anio, trimestre)

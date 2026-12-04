@@ -4,7 +4,7 @@ Usa el regimen documentado de la ENOE: SCIAN-Hogares 2007 hasta 2021-T2
 y SCIAN-Hogares 2018 desde 2021-T3. Conserva codigos especiales ENOE y
 explicita los resultados preferidos, agregados y pendientes.
 
-## Usage
+## Uso
 
 ``` r
 .armonizar_scian_hogares_core(
@@ -19,7 +19,7 @@ explicita los resultados preferidos, agregados y pendientes.
 )
 ```
 
-## Arguments
+## Argumentos
 
 - datos:
 
@@ -57,6 +57,6 @@ explicita los resultados preferidos, agregados y pendientes.
   Si es `TRUE`, conserva toda la trazabilidad. La salida compacta
   tambien conserva calidad, regla y motivo de pendiente.
 
-## Value
+## Valor
 
 `datos` con codigo original, version, resultado y trazabilidad.

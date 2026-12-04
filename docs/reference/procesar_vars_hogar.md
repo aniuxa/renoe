@@ -5,13 +5,13 @@ hogares a partir de los microdatos de la ENOE. Esta funcion requiere que
 previamente se hayan generado variables sociodemograficas mediante
 [`procesar_vars_sociodemo()`](https://aniuxa.github.io/renoe/reference/procesar_vars_sociodemo.md).
 
-## Usage
+## Uso
 
 ``` r
 procesar_vars_hogar(data, anio, trimestre)
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -27,12 +27,12 @@ procesar_vars_hogar(data, anio, trimestre)
 
   Trimestre de referencia de los datos (numero del 1 al 4).
 
-## Value
+## Valor
 
 Un data frame con variables derivadas de estructura del hogar y
 composicion demografica, etiquetadas.
 
-## Details
+## Detalles
 
 Incluye:
 
@@ -56,7 +56,7 @@ La variable `tam_hog` se calcula excluyendo al servicio domestico y a
 sus familiares, identificados en el catalogo de `par_c` mediante
 `relative == 7`.
 
-## See also
+## Ver también
 
 Other procesamiento_enoe:
 [`.armonizar_sinco_enoe_core()`](https://aniuxa.github.io/renoe/reference/dot-armonizar_sinco_enoe_core.md),
@@ -78,7 +78,7 @@ Other procesamiento_enoe:
 [`reglas_enoe()`](https://aniuxa.github.io/renoe/reference/reglas_enoe.md),
 [`sinco2019_to_sinco2011()`](https://aniuxa.github.io/renoe/reference/sinco2019_to_sinco2011.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 if (FALSE) { # \dontrun{

@@ -9,7 +9,7 @@ procesar_contribucion_hogar(data)
 \arguments{
 \item{data}{Un data frame que contenga, al menos, las variables \code{ingocup_imp},
 \code{ipc}, \code{hrsocup}, \code{t_trabajo_hogar_armonizado}, \code{t_total_instrumento}, \code{folio2},
-\code{tam_hog} y
+\code{tam_hog}, \code{relative} y
 \code{fac}.}
 }
 \value{
@@ -24,7 +24,12 @@ y quintiles ponderados de ingreso y trabajo no remunerado.
 \details{
 Los quintiles de ingreso del hogar usan una observacion y factor por hogar,
 ordenados por ingreso del hogar per capita. Los cortes ponderados conservan
-el comportamiento de dineq 0.1.0; los empates permanecen juntos.
+el comportamiento de dineq 0.1.0; los empates permanecen juntos. El ingreso
+y las horas del hogar excluyen al servicio domestico y sus familiares
+(\code{relative == 7}), igual que el tamano del hogar. Estas personas no reciben
+indicadores del hogar empleador, pues su propio hogar no esta identificado.
+Para calcular correctamente ingresos, horas y cortes, proporcione todos los
+integrantes y hogares del trimestre antes de filtrar la poblacion de analisis.
 }
 \examples{
 \dontrun{

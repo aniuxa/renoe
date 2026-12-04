@@ -3,13 +3,13 @@
 Conserva la API publicada antes de 0.3.0, emite una advertencia de
 deprecacion y usa exactamente la misma ruta canonica.
 
-## Usage
+## Uso
 
 ``` r
 armoniza_sinco(data, ...)
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 

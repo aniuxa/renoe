@@ -2,6 +2,7 @@ citHeader("Para citar renoe en publicaciones, por favor use:")
 
 bibentry(
   bibtype = "Manual",
+  key = "Escoto2026renoe034",
   title = paste(
     "renoe: Herramientas para trabajar con la Encuesta Nacional de",
     "Ocupaci\u00F3n y Empleo (ENOE) desde 2005"
@@ -15,11 +16,11 @@ bibentry(
     )
   ),
   year = "2026",
-  note = "R package version 0.3.3",
+  note = "Paquete de R, versi\u00F3n 0.3.4",
   url = "https://aniuxa.github.io/renoe/",
   textVersion = paste(
     "Escoto, A. (2026). renoe: Herramientas para trabajar con la Encuesta",
-    "Nacional de Ocupaci\u00F3n y Empleo (ENOE) desde 2005. R package version",
-    "0.3.3. https://aniuxa.github.io/renoe/"
+    "Nacional de Ocupaci\u00F3n y Empleo (ENOE) desde 2005. Paquete de R, versi\u00F3n",
+    "0.3.4. https://aniuxa.github.io/renoe/"
   )
 )

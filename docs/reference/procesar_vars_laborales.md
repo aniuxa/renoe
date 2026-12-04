@@ -10,7 +10,7 @@ proxy basado en escolaridad y el desajuste entre ambos. La agrupacion de
 competencia requerida es una aproximacion a un digito de SINCO y puede
 ocultar excepciones dentro de cada division.
 
-## Usage
+## Uso
 
 ``` r
 procesar_vars_laborales(
@@ -19,7 +19,7 @@ procesar_vars_laborales(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -47,7 +47,7 @@ procesar_vars_laborales(
   Contrato de armonizacion ocupacional. Se conserva cuando la entrada ya
   fue armonizada por la ruta canonica.
 
-## Value
+## Valor
 
 Un data.frame con las variables originales y nuevas columnas:
 
@@ -61,7 +61,7 @@ Un data.frame con las variables originales y nuevas columnas:
 
 - `contrato0`, `contrato1`, `temporal`, `temporal_seq`
 
-## Details
+## Detalles
 
 La referencia estadistica en años de escolaridad se calcula por separado
 con
@@ -76,7 +76,7 @@ Ademas, genera variables relacionadas con la experiencia previa
 caracteristicas contractuales (`contrato0`, `contrato1`, `temporal`,
 `temporal_seq`) segun el tipo de cuestionario.
 
-## See also
+## Ver también
 
 Other procesamiento_enoe:
 [`.armonizar_sinco_enoe_core()`](https://aniuxa.github.io/renoe/reference/dot-armonizar_sinco_enoe_core.md),

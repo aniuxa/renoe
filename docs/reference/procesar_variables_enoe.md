@@ -4,7 +4,7 @@ Ruta canonica que aplica en un orden fijo las transformaciones
 utilizadas por los productos del libro. Conserva filas y orden y valida
 la llave de persona al terminar.
 
-## Usage
+## Uso
 
 ``` r
 procesar_variables_enoe(
@@ -19,7 +19,7 @@ procesar_variables_enoe(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -52,12 +52,12 @@ procesar_variables_enoe(
 
   Escenario explicito para SINCO y sus consumidores.
 
-## Value
+## Valor
 
 Un data frame con variables sociodemograficas, estructura del hogar, uso
 del tiempo, IPC y variables imputadas.
 
-## Details
+## Detalles
 
 Aplica automaticamente las funciones:
 
@@ -102,7 +102,7 @@ Aplica automaticamente las funciones:
   [`procesar_clasificaciones_reproducibles()`](https://aniuxa.github.io/renoe/reference/procesar_clasificaciones_reproducibles.md):
   construyen las salidas finales.
 
-## See also
+## Ver también
 
 [`procesar_vars_sociodemo()`](https://aniuxa.github.io/renoe/reference/procesar_vars_sociodemo.md),
 [`procesar_vars_hogar()`](https://aniuxa.github.io/renoe/reference/procesar_vars_hogar.md),
@@ -129,7 +129,7 @@ Other procesamiento_enoe:
 [`reglas_enoe()`](https://aniuxa.github.io/renoe/reference/reglas_enoe.md),
 [`sinco2019_to_sinco2011()`](https://aniuxa.github.io/renoe/reference/sinco2019_to_sinco2011.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 if (FALSE) { # \dontrun{

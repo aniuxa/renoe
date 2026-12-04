@@ -7,7 +7,7 @@ objetivo y se imputan los valores faltantes en funcion de variables
 donantes como edad, escolaridad, ocupacion, horas trabajadas, entre
 otras.
 
-## Usage
+## Uso
 
 ``` r
 imputa_ingocup(
@@ -23,7 +23,7 @@ imputa_ingocup(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -61,7 +61,7 @@ imputa_ingocup(
 
   Trimestre del año (1-4), si `data` no contiene esta variable.
 
-## Value
+## Valor
 
 Un data frame con las variables:
 
@@ -77,7 +77,7 @@ Un data frame con las variables:
 
   Indicador binario de si el ingreso fue imputado (1 = si)
 
-## Details
+## Detalles
 
 La imputacion se realiza primero por bloques de sexo y entidad
 federativa. Los casos que no pueden imputarse dentro de esos bloques
@@ -129,7 +129,7 @@ estan presentes:
 Solo se consideran aquellas variables donantes que estan disponibles en
 el conjunto de datos.
 
-## See also
+## Ver también
 
 Other procesamiento_enoe:
 [`.armonizar_sinco_enoe_core()`](https://aniuxa.github.io/renoe/reference/dot-armonizar_sinco_enoe_core.md),

@@ -5,34 +5,39 @@ ingreso ocupacional individual deflactado, agregados del hogar,
 indicadores per capita y quintiles ponderados de ingreso y trabajo no
 remunerado.
 
-## Usage
+## Uso
 
 ``` r
 procesar_contribucion_hogar(data)
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
   Un data frame que contenga, al menos, las variables `ingocup_imp`,
   `ipc`, `hrsocup`, `t_trabajo_hogar_armonizado`, `t_total_instrumento`,
-  `folio2`, `tam_hog` y `fac`.
+  `folio2`, `tam_hog`, `relative` y `fac`.
 
-## Value
+## Valor
 
 Un data frame con variables derivadas sobre contribucion economica y
 trabajo no remunerado en el hogar, junto con quintiles ponderados
 etiquetados.
 
-## Details
+## Detalles
 
 Los quintiles de ingreso del hogar usan una observacion y factor por
 hogar, ordenados por ingreso del hogar per capita. Los cortes ponderados
 conservan el comportamiento de dineq 0.1.0; los empates permanecen
-juntos.
+juntos. El ingreso y las horas del hogar excluyen al servicio domestico
+y sus familiares (`relative == 7`), igual que el tamano del hogar. Estas
+personas no reciben indicadores del hogar empleador, pues su propio
+hogar no esta identificado. Para calcular correctamente ingresos, horas
+y cortes, proporcione todos los integrantes y hogares del trimestre
+antes de filtrar la poblacion de analisis.
 
-## See also
+## Ver también
 
 Other procesamiento_enoe:
 [`.armonizar_sinco_enoe_core()`](https://aniuxa.github.io/renoe/reference/dot-armonizar_sinco_enoe_core.md),
@@ -54,7 +59,7 @@ Other procesamiento_enoe:
 [`reglas_enoe()`](https://aniuxa.github.io/renoe/reference/reglas_enoe.md),
 [`sinco2019_to_sinco2011()`](https://aniuxa.github.io/renoe/reference/sinco2019_to_sinco2011.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 if (FALSE) { # \dontrun{

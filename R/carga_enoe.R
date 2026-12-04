@@ -31,6 +31,8 @@
 #' Para 2022-T1 combina el HOG urbano ubicado en la raiz del ZIP con el HOG
 #' rural distribuido en `conjunto_de_datos/` y armoniza los codigos de mes del
 #' segundo componente.
+#' Para 2026-T2 y T3 recupera los dos campos de texto de SDEM del DBF oficial;
+#' para ello descarga el DBF aun si el CSV esta en cache y comprueba las llaves.
 #'
 #' @seealso \code{\link{fusion_enoe}}, \code{\link{descarga_enoe}}, \code{\link{procesar_vars_sociodemo}}
 #'
@@ -82,6 +84,9 @@ carga_enoe <- function(anio, trimestre, list = FALSE, rapida = FALSE,
   # 5. Cargar y procesar las tablas
   datos_lista <- lapply(tablas, function(tabla) {
     datos <- .leer_datos_enoe(tabla, unzip_dir, url_info$prefijo, anio, trimestre)
+    datos <- .recuperar_sdem_si_corresponde(
+      datos, tabla, anio, trimestre, intentos, timeout_sec
+    )
     if (!is.null(datos) && ncol(datos) > 0) {
       datos <- .estandarizar_ids(datos, anio, trimestre)
       if (!rapida) {

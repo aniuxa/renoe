@@ -4,7 +4,7 @@ Este wrapper no mantiene reglas propias. Si recibe microdatos sin el
 contrato SINCO, ejecuta la ruta canonica completa; si recibe una salida
 ya armonizada, aplica unicamente los consumidores reproducibles.
 
-## Usage
+## Uso
 
 ``` r
 procesar_productos_academicos(
@@ -16,7 +16,7 @@ procesar_productos_academicos(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -39,7 +39,7 @@ procesar_productos_academicos(
   Argumentos adicionales de
   [`procesar_variables_enoe()`](https://aniuxa.github.io/renoe/reference/procesar_variables_enoe.md).
 
-## Value
+## Valor
 
 El data frame con el perfil reproducible, su escenario y la marca
 `academic_reproducible` cuando se solicita `analysis_legacy`. La marca

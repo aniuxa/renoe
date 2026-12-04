@@ -2,7 +2,7 @@
 
 Leer archivos de datos de la ENOE desde directorio descomprimido
 
-## Usage
+## Uso
 
 ``` r
 .leer_datos_enoe(tabla, unzip_dir, prefijo, anio, trimestre)

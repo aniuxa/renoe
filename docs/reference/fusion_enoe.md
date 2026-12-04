@@ -1,9 +1,11 @@
 # Fusionar tablas de la ENOE
 
 Une las tablas de vivienda, hogar, sociodemografico y componentes COE en
-un unico data frame.
+un unico data frame. Para 2026-T2 y T3 recupera el texto de SDEM del DBF
+oficial y comprueba las llaves, tambien cuando los CSV ya estan en
+cache.
 
-## Usage
+## Uso
 
 ``` r
 fusion_enoe(
@@ -17,7 +19,7 @@ fusion_enoe(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - anio:
 
@@ -49,13 +51,13 @@ fusion_enoe(
   Otros parametros para pasar a
   [`carga_enoe()`](https://aniuxa.github.io/renoe/reference/carga_enoe.md).
 
-## Value
+## Valor
 
 Un data frame con las tablas fusionadas. Si se especifica formato y
 `guardar = TRUE`, guarda el archivo en el subdirectorio `"datos"` con el
 nombre `"enoe_fusion_ANIO_TRIMESTREt.FORMATO"`.
 
-## See also
+## Ver también
 
 Other descarga_documenta_enoe:
 [`carga_enoe()`](https://aniuxa.github.io/renoe/reference/carga_enoe.md),
@@ -63,7 +65,7 @@ Other descarga_documenta_enoe:
 [`descargar_cuestionarios()`](https://aniuxa.github.io/renoe/reference/descargar_cuestionarios.md),
 [`info_trimestre()`](https://aniuxa.github.io/renoe/reference/info_trimestre.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 if (FALSE) { # \dontrun{

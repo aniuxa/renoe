@@ -44,6 +44,9 @@ descarga_enoe(
 \description{
 Descarga los archivos comprimidos de microdatos de la ENOE desde el sitio del INEGI,
 los descomprime y guarda las tablas en el formato especificado.
+Para 2026-T2 y T3, la cache convertida se reutiliza solo si conserva
+una marca y huella de la recuperacion de texto desde el DBF oficial.
+En formato DTA, Stata representa los valores de texto faltantes como cadenas vacias.
 }
 \examples{
 \dontrun{

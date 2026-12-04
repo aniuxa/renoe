@@ -5,23 +5,23 @@ mujeres con educacion universitaria y afiliacion sindical. La afiliacion
 solo es medible en cuestionarios ampliados; esta funcion no calcula
 estimaciones survey.
 
-## Usage
+## Uso
 
 ``` r
 procesar_libro1(data)
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
   Data frame individual previamente procesado por el paquete renoe.
 
-## Value
+## Valor
 
 El data frame con los nuevos indicadores individuales.
 
-## Details
+## Detalles
 
 El origen geografico se reconstruye siempre a partir de `l_nac_c`,
 `anio` y `trim`. No se conservan ni reutilizan versiones anteriores de
@@ -31,7 +31,7 @@ cambio de catalogo de 2012-T3 y trata las claves especiales 800 y 997
 como Mexico sin entidad comparable, 998 como pais extranjero no
 especificado y 999 como origen no clasificable.
 
-## See also
+## Ver también
 
 Other procesamiento_enoe:
 [`.armonizar_sinco_enoe_core()`](https://aniuxa.github.io/renoe/reference/dot-armonizar_sinco_enoe_core.md),
@@ -53,7 +53,7 @@ Other procesamiento_enoe:
 [`reglas_enoe()`](https://aniuxa.github.io/renoe/reference/reglas_enoe.md),
 [`sinco2019_to_sinco2011()`](https://aniuxa.github.io/renoe/reference/sinco2019_to_sinco2011.md)
 
-## Examples
+## Ejemplos
 
 ``` r
 if (FALSE) { # \dontrun{

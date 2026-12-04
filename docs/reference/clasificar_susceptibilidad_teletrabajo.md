@@ -5,7 +5,7 @@ teletrabajo. No mide si la persona teletrabajo efectivamente. La funcion
 usa la clasificacion de Gabriela Cervantes para SINCO 2011 entre
 2012-III y 2021-II, y su actualizacion a SINCO 2019 desde 2021-III.
 
-## Usage
+## Uso
 
 ``` r
 clasificar_susceptibilidad_teletrabajo(
@@ -19,7 +19,7 @@ clasificar_susceptibilidad_teletrabajo(
 )
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
@@ -53,14 +53,14 @@ clasificar_susceptibilidad_teletrabajo(
   `"canonica_2011"` fuerza la clasificacion comun y `"observada"`
   conserva el comportamiento historico.
 
-## Value
+## Valor
 
 El mismo data frame con `nombre_salida` y `version_sinco_teletrabajo`.
 El indicador vale 1 para ocupaciones susceptibles, 0 para codigos
 observados no susceptibles y `NA` cuando falta el codigo o el periodo
 queda fuera de la ventana comparable.
 
-## Details
+## Detalles
 
 Si recibe metadatos de
 [`armonizar_sinco()`](https://aniuxa.github.io/renoe/reference/armonizar_sinco.md),
@@ -75,7 +75,7 @@ Periodo comparable: desde 2012-III. El corte entre clasificadores se
 fija en 2021-III. Para estudiar poblacion ocupada, filtre `clase2 == 1`
 antes o despues de ejecutar la funcion.
 
-## Examples
+## Ejemplos
 
 ``` r
 datos <- data.frame(

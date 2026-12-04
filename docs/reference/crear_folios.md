@@ -3,25 +3,25 @@
 Esta funcion genera los identificadores `folio`, `folio2` y `folio3`
 basados en las variables clave del diseno de la ENOE.
 
-## Usage
+## Uso
 
 ``` r
 crear_folios(data)
 ```
 
-## Arguments
+## Argumentos
 
 - data:
 
   Un data.frame o tibble con las variables base (`cd_a`, `ent`, `con`,
   `v_sel`).
 
-## Value
+## Valor
 
 Un data.frame con las columnas `folio`, `folio2` y opcionalmente
 `folio3`.
 
-## See also
+## Ver también
 
 Other procesamiento_enoe:
 [`.armonizar_sinco_enoe_core()`](https://aniuxa.github.io/renoe/reference/dot-armonizar_sinco_enoe_core.md),
