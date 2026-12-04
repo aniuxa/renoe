@@ -287,8 +287,8 @@ Si utilizas el paquete `renoe` en tus investigaciones o publicaciones,
 por favor cita de la siguiente manera:
 
 > Escoto, A. (2026). *renoe: Herramientas para trabajar con la Encuesta
-> Nacional de Ocupación y Empleo (ENOE) desde 2005*. R package version
-> 0.3.4. <https://aniuxa.github.io/renoe/>
+> Nacional de Ocupación y Empleo (ENOE) desde 2005*. Paquete de R,
+> versión 0.3.4. <https://aniuxa.github.io/renoe/>
 
 También puedes usar la función `citation("renoe")` en R para obtener la
 referencia en formato BibTeX.

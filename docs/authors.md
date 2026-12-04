@@ -16,13 +16,13 @@ Código:
 [`inst/CITATION`](https://github.com/aniuxa/renoe/blob/HEAD/inst/CITATION)
 
 Escoto, A. (2026). renoe: Herramientas para trabajar con la Encuesta
-Nacional de Ocupación y Empleo (ENOE) desde 2005. R package version
+Nacional de Ocupación y Empleo (ENOE) desde 2005. Paquete de R, versión
 0.3.4. https://aniuxa.github.io/renoe/
 
     @Manual{Escoto2026renoe034,
       title = {renoe: Herramientas para trabajar con la Encuesta Nacional de Ocupación y Empleo (ENOE) desde 2005},
       author = {Ana Escoto},
       year = {2026},
-      note = {R package version 0.3.4},
+      note = {Paquete de R, versión 0.3.4},
       url = {https://aniuxa.github.io/renoe/},
     }

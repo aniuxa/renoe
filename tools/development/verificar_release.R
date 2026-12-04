@@ -16,7 +16,7 @@ read_utf8 <- function(path) paste(readLines(path, warn = FALSE, encoding = "UTF-
 version <- unname(read.dcf(file.path(root, "DESCRIPTION"), fields = "Version")[[1L]])
 version_pattern <- "[0-9]+[.][0-9]+[.][0-9]+"
 
-assert_one_version <- function(label, text, prefix = "R package version") {
+assert_one_version <- function(label, text, prefix = "Paquete de R, versi\u00F3n") {
   normalized <- gsub("\n[[:space:]]*>[[:space:]]*", " ", text, perl = TRUE)
   pattern <- paste0(prefix, "[[:space:]]+", version_pattern)
   hits <- regmatches(normalized, gregexpr(pattern, normalized, perl = TRUE))[[1L]]
@@ -43,12 +43,12 @@ if (!file.exists(cff_path)) {
 
 citation_path <- file.path(root, "inst", "CITATION")
 if (!file.exists(citation_path)) fail("Falta inst/CITATION.") else {
-  assert_one_version("inst/CITATION", read_utf8(citation_path))
   referencia <- tryCatch(utils::readCitationFile(citation_path), error = identity)
   if (inherits(referencia, "error")) {
     fail("inst/CITATION no se puede interpretar.")
   } else {
     bibtex <- paste(as.character(utils::toBibtex(referencia)), collapse = "\n")
+    assert_one_version("inst/CITATION", bibtex)
     if (!grepl("@[A-Za-z]+[{][A-Za-z0-9][A-Za-z0-9:_./+-]*,", bibtex, perl = TRUE)) {
       fail("inst/CITATION: la entrada BibTeX necesita una clave no vacía.")
     }
